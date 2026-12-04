@@ -33,6 +33,9 @@ Register once to connect. Paste the line below in a terminal, or copy it from **
 claude mcp add --scope user relio -- relio mcp
 ```
 
+- **See what the AI changed, even later.** Open View › AI change history: each AI change is one row, and clicking it shows the before and after values. The most recent change can be undone right there.
+- **It waits while you type.** While you are editing a cell or dragging, an AI change waits until you stop. If that goes on for a while, it goes to a merge tab where you pick what goes in.
+- **Changes from other programs are not called AI changes.** When something like git pull changes the file, Relio says "Reloaded the file after an external change" instead.
 - To look before anything is applied, choose "Review first" in **Settings › General › AI tools**. You also pick what goes in when a change overlaps your unsaved edits.
 - The connection to Relio stays on your PC, and Relio uses no network and no sign-in for it. However, **what the AI reads (table and column names and descriptions) is sent to your AI service.** For company models, add `--anonymize` to hide names and descriptions (the AI then cannot change the model).
 - Your AI tool can also edit files directly with its own editing features, so keep a backup of important models.
@@ -86,9 +89,24 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Compare and merge** — compare two models, change SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
 | ✅ | **Command line** — `relio export`, `import`, `diff`, `merge`, `lint`, `db` and `mcp`, with exit codes for builds and CI |
 | ✅ | **Workflow** — reopen the tabs you had open, move around with the hand tool, open the folder of an exported file, a target database version per file |
-| ✅ | **Safe** — undo for every edit, automatic backup and recovery, damaged files repaired as far as possible |
-| ✅ | **Comfortable** — 6 themes (light, dark, Cherry blossom, Lavender, Catppuccin Mocha, Frost), Korean and English interface, custom shortcuts, built-in user guide |
+| ✅ | **Safe** — undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
+| ✅ | **Storage** — see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
+| ✅ | **Updates** — a single chip at the end of the status bar when a new version is out; the installed version downloads it ahead and offers "Restart to update" |
+| ✅ | **Comfortable** — 6 themes (light, dark, Cherry blossom, Lavender, Catppuccin Mocha, Frost, one accent color per theme), Korean and English interface, custom shortcuts, built-in user guide |
 | ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
+
+## How your edits are kept safe
+
+- **Check before saving**: the file changes only when you save. If another program changed the file in the meantime, Relio asks before writing over it. If you choose to overwrite, the file from before is kept in the backup folder.
+- **Automatic backup and recovery**: unsaved edits are backed up every few minutes (5 by default). If Relio stopped unexpectedly, it offers to recover the next time it starts.
+- **When you shut down the PC**: if you shut down or sign out of Windows with unsaved edits, Relio leaves a backup before it closes and offers to recover next time.
+- **Cleaning up older backups**: older backups are removed automatically after 30 days. Backups of open documents and unrecovered edits are kept, and the newest backup of each document always stays. You can also see and clean them up in Settings › Storage.
+
+**Known limits**
+- If Relio is forced to close or the power goes off suddenly, only the last automatic backup remains. The same goes if there is not enough time to back up while the PC shuts down.
+- If another tool changes a file you are editing, Relio asks which side to keep. What you choose to discard is not kept.
+- If an AI tool edits an `.erm` with its own file editing instead of going through Relio, Relio cannot stop that change.
+- Protect important models with Git or a separate backup as well.
 
 ## Install
 
@@ -99,6 +117,7 @@ Install with a single Windows installer, **`Relio_<version>_x64-setup.exe`**. Re
 3. Choose the installer language and whether to open `.erm` files with Relio.
 
 - Supported: Windows 10 and 11 (64-bit).
+- **Updates**: when a new version is out, a chip appears at the end of the status bar. The installed version downloads it ahead; click the chip and Relio asks about unsaved work, then installs and restarts. The portable version's chip takes you to the download page.
 - **No administrator rights needed.** Relio installs for the current user only.
 - To run `relio` from a terminal or an AI tool, turn on **"Use relio from the command line"** on the last page of the installer (off by default). If you leave it off, or use the portable version, copy the full path from **Tools › Command line & AI connection** or Help › About Relio.
 - Microsoft Edge WebView2 is built into Windows 10 and 11. If it is missing, the installer downloads it — the only time an internet connection is needed.
