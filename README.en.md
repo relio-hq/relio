@@ -19,7 +19,7 @@ Open ERMaster `.erm` files as they are, catch design problems as you draw, and g
 
 Ask your own AI tool (Claude Code, for example) in plain words, and it reads and changes your Relio model. The changes show up right away in the Relio window, with the changed tables highlighted. One Ctrl+Z takes them back, and the file changes only when you save.
 
-<p align="center"><img src="assets/screens/ai-en.png" width="860" alt="A table the AI changed, applied right away in the open window, with an Undo / Show changes notice"></p>
+<p align="center"><img src="assets/screens/ai-en.png" width="860" alt="The AI changes tab on the right, with an AI change expanded to show before and after values, and the added and changed columns marked on the canvas"></p>
 
 - "Find where the order tables need an index"
 - "Find columns that have no comment"
@@ -95,12 +95,18 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Comfortable** — 6 themes (light, dark, Cherry blossom, Lavender, Catppuccin Mocha, Frost, one accent color per theme), Korean and English interface, custom shortcuts, built-in user guide |
 | ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
 
+Besides light and dark there are four more themes. Below is Lavender, a violet theme.
+
+<p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="The bookstore model in the Lavender theme — the selected book table's border and the tool buttons in the violet accent color"></p>
+
 ## How your edits are kept safe
 
 - **Check before saving**: the file changes only when you save. If another program changed the file in the meantime, Relio asks before writing over it. If you choose to overwrite, the file from before is kept in the backup folder.
 - **Automatic backup and recovery**: unsaved edits are backed up every few minutes (5 by default). If Relio stopped unexpectedly, it offers to recover the next time it starts.
 - **When you shut down the PC**: if you shut down or sign out of Windows with unsaved edits, Relio leaves a backup before it closes and offers to recover next time.
 - **Cleaning up older backups**: older backups are removed automatically after 30 days. Backups of open documents and unrecovered edits are kept, and the newest backup of each document always stays. You can also see and clean them up in Settings › Storage.
+
+<p align="center"><img src="assets/screens/storage-en.png" width="860" alt="Settings › Storage showing the size of each group, such as automatic backups and AI change history, with unrecovered and open-document backups shown separately"></p>
 
 **Known limits**
 - If Relio is forced to close or the power goes off suddenly, only the last automatic backup remains. The same goes if there is not enough time to back up while the PC shuts down.
