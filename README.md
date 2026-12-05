@@ -17,6 +17,8 @@ ERMaster `.erm` 파일을 그대로 열고, 그리는 동안 설계를 검사하
 
 ## 내 AI 도구와 함께
 
+<p align="center"><img src="assets/screens/ai-work.gif" width="860" alt="연결된 AI가 모델을 읽는 동안 캔버스 가장자리가 빛나고 "AI 작업 중"이 뜬 뒤, 바뀐 테이블·컬럼이 강조되며 반영되고, 알림의 AI 변경 기록에서 바뀌기 전과 뒤 값을 보는 모습"></p>
+
 내 AI 도구(Claude Code 등)에 말로 요청하면 Relio 모델을 읽고 고쳐요. 고친 내용은 Relio 창에 바로 보이고 바뀐 테이블이 강조돼요. 마음에 안 들면 Ctrl+Z 한 번이면 되고, 파일은 내가 저장할 때만 바뀌어요.
 
 <p align="center"><img src="assets/screens/ai.png" width="860" alt="오른쪽 AI 변경 탭에서 AI가 바꾼 컬럼의 바뀌기 전과 뒤 값을 펼쳐 보고, 캔버스에 더한 컬럼과 바뀐 컬럼이 표시된 화면"></p>

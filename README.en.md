@@ -17,6 +17,8 @@ Open ERMaster `.erm` files as they are, catch design problems as you draw, and g
 
 ## Work with your AI tool
 
+<p align="center"><img src="assets/screens/ai-work-en.gif" width="860" alt="While the connected AI reads the model, the canvas edge glows and "AI working" appears; then the change is applied with the changed tables and columns highlighted, and AI change history in the notice shows the before and after values"></p>
+
 Ask your own AI tool (Claude Code, for example) in plain words, and it reads and changes your Relio model. The changes show up right away in the Relio window, with the changed tables highlighted. One Ctrl+Z takes them back, and the file changes only when you save.
 
 <p align="center"><img src="assets/screens/ai-en.png" width="860" alt="The AI changes tab on the right, with an AI change expanded to show before and after values, and the added and changed columns marked on the canvas"></p>
