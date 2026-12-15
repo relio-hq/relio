@@ -35,11 +35,11 @@ Register once to connect. Paste the line below in a terminal, or copy it from **
 claude mcp add --scope user relio -- relio mcp
 ```
 
-- **See what the AI changed, even later.** Open View › AI change history: each AI change is one row, and clicking it shows the before and after values. The most recent change can be undone right there.
+- **See what the AI changed, even later.** Open View › Panels › AI change history: each AI change is one row in the AI changes tab of the right panel, and clicking it shows the before and after values. The most recent change can be undone right there.
 - **It waits while you type.** While you are editing a cell or dragging, an AI change waits until you stop. If that goes on for a while, it goes to a merge tab where you pick what goes in.
 - **Changes from other programs are not called AI changes.** When something like git pull changes the file, Relio says "Reloaded the file after an external change" instead.
-- To look before anything is applied, choose "Review first" in **Settings › General › AI tools**. You also pick what goes in when a change overlaps your unsaved edits.
-- The connection to Relio stays on your PC, and Relio uses no network and no sign-in for it. However, **what the AI reads (table and column names and descriptions) is sent to your AI service.** For company models, add `--anonymize` to hide names and descriptions (the AI then cannot change the model).
+- To look before anything is applied, choose "Review first" in **Settings › AI**. You also pick what goes in when a change overlaps your unsaved edits.
+- The connection to Relio stays on your PC, and Relio uses no network and no sign-in for it. However, **what the AI reads (table and column names and descriptions) is sent to your AI service.** For company models, register with the access mode set to "Hide names" in **Tools › Command line & AI connection**. Relio then hides names and descriptions in what it passes to the AI, and the AI cannot change the model. "Read-only" only blocks changes.
 - Your AI tool can also edit files directly with its own editing features, so keep a backup of important models.
 
 For other AI tools and all options, see the [user guide](manual/en.md#ai-tool-connection-mcp).
@@ -52,7 +52,9 @@ Open `.erm` files without Eclipse and save them in the same format. Teammates st
 
 <p align="center"><img src="assets/screens/check.gif" width="860" alt="A table named with a reserved word gets an error mark and a count in the status bar, then a collapsed info group in the problem list is expanded and a missing foreign key index is created with its Fix button"></p>
 
-No primary key, a foreign key without an index, reserved words and more are checked after every edit. Fix a finding with one button in the problem list, or ignore it. Nothing is blocked, and ignores are recorded on this PC, not in the `.erm`.
+No primary key, a foreign key without an index, reserved words and more are checked after every edit. Fix a problem with one button in the problem list, or ignore it. Nothing is blocked, and ignores are recorded on this PC, not in the `.erm`.
+
+Columns that should not be kept in plain text, such as passwords, resident registration numbers and card numbers, are flagged too, guessed from names and lengths. **Convert physical names** previews and changes the naming style of physical names (UPPER_SNAKE, camelCase and so on) in one go.
 
 ## 12 databases, version-aware
 
@@ -88,7 +90,8 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Live databases** — import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite) |
 | ✅ | **Documents** — Excel table definitions (ERMaster templates work too), HTML, images, Markdown, Java, test data |
 | ✅ | **Other formats** — import SQL (`pg_dump`, `mysqldump`), DBML, Mermaid and Markdown; export DBML, Mermaid and JSON |
-| ✅ | **Compare and merge** — compare two models, change SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
+| ✅ | **Design check** — primary keys, indexes, reserved words and target database syntax, a personal data check, and Convert physical names |
+| ✅ | **Compare and merge** — compare two models, compare and export points in change history, change SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
 | ✅ | **Command line** — `relio export`, `import`, `diff`, `merge`, `lint`, `db` and `mcp`, with exit codes for builds and CI |
 | ✅ | **Workflow** — reopen the tabs you had open, move around with the hand tool, open the folder of an exported file, a target database version per file |
 | ✅ | **Safe** — undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
@@ -127,7 +130,7 @@ Install with a single Windows installer, **`Relio_<version>_x64-setup.exe`**. Re
 - Supported: Windows 10 and 11 (64-bit).
 - **Updates**: when a new version is out, a chip appears at the end of the status bar. The installed version downloads it ahead; click the chip and Relio asks about unsaved work, then installs and restarts. The portable version's chip takes you to the download page.
 - **No administrator rights needed.** Relio installs for the current user only.
-- To run `relio` from a terminal or an AI tool, turn on **"Use relio from the command line"** on the last page of the installer (off by default). If you leave it off, or use the portable version, copy the full path from **Tools › Command line & AI connection** or Help › About Relio.
+- To run `relio` from a terminal or an AI tool, turn on **"Use relio from the command line"** on the last page of the installer (off by default). If you leave it off, or use the portable version, copy the full path from the Command line tab of **Tools › Command line & AI connection**.
 - Microsoft Edge WebView2 is built into Windows 10 and 11. If it is missing, the installer downloads it — the only time an internet connection is needed.
 - To uninstall, remove Relio in Windows Settings › Apps. Settings, connections and backups (`%APPDATA%\Relio`) are kept for a reinstall.
 
@@ -159,7 +162,7 @@ Shortcuts, database connections, merging and design checks, the command line, AI
 - Open an **[issue](../../issues/new/choose)** with the "Bug" or "Idea" form. In the app, **Help › Report a problem** opens the bug form with your Relio version and Windows version filled in (or use "Copy report details" if you can't use GitHub).
 - If the app froze or closed unexpectedly, use **"Copy recent log"** in the Report a problem window to copy the diagnostic log (it contains no file contents, names or paths) and paste it into the issue. It helps us find the cause much faster.
 - First check whether **the same problem happens with a sample file**. If it does, we can fix it much faster.
-- **Don't attach company `.erm` files or screenshots.** The table structure itself is company information. If a file causes the problem, try to reproduce it with a sample file, or use **"Save anonymized copy…"** in the Report a problem window to make a copy without names and descriptions (only the structure stays) and attach it as a zip file.
+- **Don't attach company `.erm` files or screenshots.** The table structure itself is company information. If a file causes the problem, try to reproduce it with a sample file, or use **"Save copy with hidden names…"** in the Report a problem window to make a copy without names and descriptions (only the structure stays) and attach it as a zip file.
 - Report security problems privately via **Security › Report a vulnerability** in this repository, not in a public issue.
 - Code contributions (pull requests) are not accepted yet — open an issue instead.
 
