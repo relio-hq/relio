@@ -101,7 +101,9 @@ Relio는 ERMaster(`.erm`) 파일을 그대로 열고 저장하는 ERD·데이터
 
 - **설계 검사**: 편집할 때마다 모델을 검사해 캔버스 테이블 머리에 표시(오류 ●·경고 ▲)를, 컬럼 줄에 물결 밑줄을 그립니다. 마우스를 올리면 내용이 보입니다. 참고(i)는 기본으로 문제 목록에만 있고, 보기 › 참고도 캔버스에 표시로 캔버스에도 그립니다. 표시 전체는 보기 › 설계 검사 표시로 끄고 켭니다. 상태 표시줄의 "문제" 단추는 오류·경고 수만 세고, 없으면 숨습니다. 오류는 DDL을 실행하면 실패할 문제, 경고는 고치는 게 좋은 문제, 참고는 알아 두면 좋은 것입니다. 어느 것도 저장·내보내기를 막지 않습니다.
 - **검사 규칙**: 기본 키 없음, FK에 인덱스 없음, 이름이 같은 컬럼끼리 형식이 다름, 예약어 이름(테이블·컬럼·인덱스·시퀀스·트리거), 물리명 비어 있음, 형식 비어 있음, 같은 이름 테이블, 물리명에 한글·공백 등, DB가 받지 않는 관계 동작(예: Oracle의 ON UPDATE CASCADE), UUID를 담기에 짧은 컬럼, 그리고 컬럼 없음·중복 이름 같은 기존 검사. 설명 비어 있음·논리명 비어 있음·이어지지 않은 테이블은 기본으로 꺼져 있어 설정 › 설계 검사에서 켭니다.
-- **개인정보 점검**: 컬럼 이름(물리명·논리명)과 형식·길이로 자주 걸리는 것만 경고합니다. 비밀번호 컬럼이 해시를 담기에 짧음(bcrypt는 60자, 32·40자는 MD5·SHA-1 길이), 주민등록번호가 평문 길이(13~20자)나 숫자 형식, 카드·계좌번호가 평문 길이나 숫자 형식, 카드 보안코드(CVC·CVV) 컬럼, 이름·설명에 암호화 표시가 없는 바이오정보(지문·얼굴 등). 컬럼 설명에 "암호화"·"encrypted"·"hash"가 있으면 주민등록번호·카드·계좌·바이오정보는 보지 않습니다. 근거는 「개인정보의 안전성 확보조치 기준」 제7조와 OWASP 비밀번호 저장 안내입니다. 이름만 보고 짐작하는 것이라 "의심"이며, 실제로 어떻게 저장하는지 확인해 보세요. `PWD_CHG_DT`처럼 날짜·여부·횟수·유형·코드·ID를 뜻하는 낱말이 있는 이름은 보지 않습니다. 여권·운전면허·외국인등록번호, 비밀값 컬럼의 기본값은 참고로 기본 꺼짐입니다. 결과는 파일에 적지 않고 열 때마다 계산합니다. 개인정보 컬럼 목록이 필요하면 문제 목록에서 그 줄들을 선택하고(규칙별로 묶으면 쉽습니다) 오른쪽 클릭으로 Markdown/CSV 복사를 씁니다(공식 서식은 아님). 맞지 않는 문제는 "여기서 예외로"로 숨깁니다.
+- **개인정보 점검**: 컬럼 이름(물리명·논리명)과 형식·길이로 자주 걸리는 것만 경고합니다. 비밀번호 컬럼이 해시를 담기에 짧음(bcrypt는 60자, 32·40자는 MD5·SHA-1 길이), 주민등록번호가 평문 길이(13~20자)나 숫자 형식, 카드·계좌번호가 평문 길이나 숫자 형식, 카드 보안코드(CVC·CVV) 컬럼, 이름·설명에 암호화 표시가 없는 바이오정보(지문·얼굴 등). 컬럼 설명에 "암호화"·"encrypted"·"hash"가 있으면 주민등록번호·카드·계좌·바이오정보는 보지 않습니다. 근거는 「개인정보의 안전성 확보조치 기준」 제7조와 OWASP 비밀번호 저장 안내입니다. 이름만 보고 짐작하는 것이라 "의심"이며, 실제로 어떻게 저장하는지 확인해 보세요. `PWD_CHG_DT`처럼 날짜·여부·횟수·유형·코드·ID를 뜻하는 낱말이 있는 이름은 보지 않습니다. 여권·운전면허·외국인등록번호, 비밀값 컬럼의 기본값은 참고로 기본 꺼짐입니다. 결과는 파일에 적지 않고 열 때마다 계산합니다. 개인정보 컬럼 목록이 필요하면 문제 목록에서 그 줄들을 선택하고(규칙별로 묶으면 쉽습니다) 오른쪽 클릭으로 Markdown/CSV 복사를 씁니다(공식 서식은 아님). 맞지 않는 문제는 "여기서 예외로"로 숨깁니다. 아래 둘은 경고급이지만 기본 꺼짐이라 설정 › 설계 검사(명령줄 `relio lint --enable`, AI 연결 `lint`의 `enable`)에서 켭니다.
+- **암호화 표시 컬럼이 짧음**: 이름·설명에 암호화 표시(`ENC`·`ENCRYPTED`·`CIPHER`, "암호화"·"암호문")가 있는데 암호문을 담기에 짧거나 숫자 형식인 컬럼. 블록 암호(AES-CBC 등)는 16바이트 블록 단위로 패딩하므로 짧은 평문도 16바이트, Base64로 24자(IV를 붙이면 44자)이고, 주민등록번호는 24자, 카드번호는 44자보다 짧으면 알립니다. 암호화 키·방식·대상 칸, 해시 칸, 길이 없는 문자 형식·바이너리는 보지 않습니다. 형식을 지키는 암호화(FPE)라면 예외로 숨깁니다.
+- **토큰·키 평문 의심**: 토큰·세션 키·API 키·클라이언트 시크릿으로 보이는데 문자 44자(SHA-256 해시 Base64, AES와 IV 암호문 Base64)보다 짧은 컬럼. 32·40자는 해시 길이일 수 있어 빼고, 카드 대체 토큰·푸시·기기·CSRF·페이지 토큰과 만료·종류·ID 칸은 보지 않습니다.
 - **문제 목록**: 심각도별로 켜고 끄고, 이름으로 거르고, 규칙별로 묶습니다. 항목의 **고치기** 단추(예: FK 인덱스 만들기, 형식 맞추기)나 규칙 머리의 **모두 고치기**로 한 번에 고치며, 실행 취소 한 번으로 돌아갑니다. Ctrl·Shift로 여러 줄을 선택하고 오른쪽 클릭하면 고치기·예외·Markdown/CSV 복사가 있습니다. 참고 문제는 규칙마다 한 줄로 접혀 있고 누르면 펼쳐집니다. 캔버스에서 객체를 오른쪽 클릭하면 메뉴 맨 아래 "문제 (n) ▸"에서도 고칠 수 있습니다.
 - **F8 / Shift+F8**: 다음·이전 문제로 갑니다.
 - **예외**: "여기서 예외로"는 그 문제를 숨기고, "이 파일에서 '…' 끄기"는 그 규칙을 이 파일에서 끕니다. 예외는 이 PC의 앱 설정에 파일별로 기록되며 `.erm`은 바뀌지 않습니다(문서가 "변경됨"이 되지 않음). 문제 목록의 "예외 보기"에서 다시 풉니다.
@@ -198,6 +200,7 @@ relio import auto --input schema.sql --output schema.erm
 relio diff old.erm new.erm --format markdown --output diff.md --exit-code
 relio merge ancestor.erm yours.erm other.erm -o merged.erm --report -
 relio lint model.erm --format markdown --fail-on error
+relio rename model.erm --style snake --tables ORDERS
 relio db test --db PostgreSQL --server localhost --database app --user dev --password-env PGPASSWORD
 relio db import --db MySQL --database shop --user dev --output shop.erm
 ```
@@ -225,9 +228,10 @@ git config merge.relio.driver '"C:/Users/<사용자>/AppData/Local/Relio/relio.e
 git config merge.relio.driver "relio merge %O %A %B -o %A --label-base %S --label-ours %X --label-theirs %Y"
 ```
 
-- **`relio lint`**: `relio lint 모델.erm`. `--format text|markdown|json`, `--output`(기본 `-` 표준 출력), `--fail-on error|warning|info|none`(이 심각도 이상 문제가 있으면 종료 코드 6, 기본 warning), `--disable`·`--only`(쉼표로 구분한 규칙 ID, 예: `pk-missing`, `fk-no-index`, `reserved-word`, `privacy-password`), `--enable`(기본으로 꺼진 규칙 켜기, 예: `description-empty`, `logical-name-empty`, `isolated-table`), `--db-version`, `--lang`. 앱에서 예외로 한 것은 적용되지 않으므로(어느 PC에서나 같은 결과) 규칙은 `--disable`로 끕니다. `relio export ddl`도 DDL 실행을 실패하게 하는 오류가 있으면 표준 오류에 한 줄 알립니다.
+- **`relio lint`**: `relio lint 모델.erm`. `--format text|markdown|json`, `--output`(기본 `-` 표준 출력), `--fail-on error|warning|info|none`(이 심각도 이상 문제가 있으면 종료 코드 6, 기본 warning), `--disable`·`--only`(쉼표로 구분한 규칙 ID, 예: `pk-missing`, `fk-no-index`, `reserved-word`, `privacy-password`), `--enable`(기본으로 꺼진 규칙 켜기, 예: `description-empty`, `logical-name-empty`, `isolated-table`, `privacy-encrypted-length`, `privacy-token-plain`), `--db-version`, `--lang`. 앱에서 예외로 한 것은 적용되지 않으므로(어느 PC에서나 같은 결과) 규칙은 `--disable`로 끕니다. `relio export ddl`도 DDL 실행을 실패하게 하는 오류가 있으면 표준 오류에 한 줄 알립니다.
+- **`relio rename`**: `relio rename 모델.erm`. 모델 › 물리명 일괄 변환과 같은 계산으로 물리명을 한꺼번에 바꿉니다. `--style upper-snake|snake|camel|pascal|upper|lower`(기본 upper-snake), `--from-logical`(논리명을 파일의 단어 사전으로 나눠 다시 만들기), `--tables`(쉼표로 구분한 테이블·뷰 이름, 없으면 전체), `--names all|tables|columns`, `--format text|markdown|json`, `--output`, `--db-product`·`--db-version`(예약어·길이 상한을 볼 대상 DB·버전, 없으면 파일의 DB와 그 최소 버전), `--no-sort`(정렬 저장 끄기), `--lang`. **기본은 미리 보기**라 바뀔 목록과 사전에 없는 단어만 보여 주고 파일은 그대로입니다. 파일을 바꾸려면 `--write`(그 파일에 저장) 또는 `--write-to 새파일.erm`(원래 파일은 그대로, 이미 있는 파일은 `--force`가 있어야 덮어씀)을 줍니다. 저장하면 참조가 깨지는 결과는 쓰지 않습니다. 막힌 줄(겹치는 이름, 예약어, 사전에 없는 단어 등)은 빼고 바꿉니다. 명령줄에는 실행 취소가 없으니 Git 등으로 되돌릴 수 있게 두세요. 단어 사전은 앱에서 고칩니다.
 - **`relio db`**: `test`(접속 시험) · `export`(DB로 내보내기) · `import`(DB에서 가져오기) · `roundtrip`(왕복 시험). 암호는 `--password-env <환경 변수>`로 넘깁니다.
-- `relio --help`, `relio export <종류> --help`, `relio import --help`, `relio diff --help`, `relio merge --help`, `relio lint --help`, `relio db <명령> --help`, `relio mcp --help`로 옵션을 봅니다. 출력 언어는 앱 언어를 따르고, `RELIO_LANG`(ko · en · ja · zh)로 바꿀 수 있습니다.
+- `relio --help`, `relio export <종류> --help`, `relio import --help`, `relio diff --help`, `relio merge --help`, `relio lint --help`, `relio rename --help`, `relio db <명령> --help`, `relio mcp --help`로 옵션을 봅니다. 출력 언어는 앱 언어를 따르고, `RELIO_LANG`(ko · en · ja · zh)로 바꿀 수 있습니다.
 
 | 종료 코드 | 뜻 |
 |---|---|
@@ -300,7 +304,7 @@ codex mcp list
 - **명령줄·AI 연결 창**: 도구 › **명령줄·AI 연결…**(상태 표시줄의 AI 칩을 눌러도 열림)에서 지금 연결 상태를 보고, **AI 연결** 탭에서 새로 등록할 때 연결 방식(읽고 바꾸기 · 읽기만 · 이름 가리기), 연결 범위와 등록 · 지우기 한 줄을, **명령줄** 탭에서 명령줄 경로 복사와 "명령줄에서 relio 쓰기" 상태를 봅니다. 꺼짐이면 설치 파일을 다시 실행해 마침 페이지의 세 번째 칸 "명령줄에서 relio 쓰기"를 켜세요. 실행판(zip)은 그 폴더를 PATH에 직접 더하세요.
 - **안전**: AI가 읽은 모델 내용(테이블 · 컬럼 이름과 설명)은 **내 AI 서비스로 전송**됩니다. 회사 모델이면 명령줄·AI 연결 창에서 **이름 가리기**(`--anonymize`)를 선택해 Relio가 AI에 건네는 내용에서 이름과 설명을 감추고 `--root`로 폴더를 좁히세요(**읽기만** `--read-only`는 쓰기만 막고 전송은 막지 않습니다). AI 도구가 .erm 파일을 직접 읽으면 이름이 가려지지 않습니다. 상태 표시줄 칩의 "· 이름 가림"으로 지금 연결이 가리는지 봅니다. 칩은 이 PC에서 Relio 창이 아는 연결만 봅니다. 설정 폴더가 다른 곳에서 실행된 MCP(예: 다른 앱 안에서 실행)는 보이지 않습니다. Relio가 쓰는 곳은 새 초안 파일과 설정 폴더의 `mcp\`뿐입니다.
 - **파일 · 위치 넘겨주기**: 도구 메뉴의 **"현재 파일 경로 복사"**(문서 탭 오른쪽 클릭의 "경로 복사"도 같음), 테이블 오른쪽 클릭의 **"AI용 위치 복사"**(`"C:\…\shop.erm"의 ORDERS 테이블`)로 복사해 AI 도구에 붙여넣으면 됩니다. 모델이 여럿인데 어느 파일인지 말하지 않으면 AI가 먼저 묻습니다.
-- **한계**: AI는 저장된 파일을 읽습니다(창에서 아직 저장하지 않은 내용은 보지 못함, 그래서 겹치면 병합 탭으로). 이름 바꾸기 도구는 없어서 AI가 테이블 · 컬럼 이름을 바꾸면 지우기 + 추가로 반영될 수 있습니다.
+- **한계**: AI는 저장된 파일을 읽습니다(창에서 아직 저장하지 않은 내용은 보지 못함, 그래서 겹치면 병합 탭으로). 물리명 표기를 한꺼번에 바꾸거나 논리명으로 다시 만들 때는 `rename_physical`(모델 › 물리명 일괄 변환과 같은 계산)을 씁니다. 먼저 바뀔 목록을 보여 주고, 동의하면 위와 같이 열린 문서에 반영합니다(이름 3개 이상이면 Relio 창에서 확인한 뒤). 예약어·길이는 파일의 DB 최소 버전으로 보므로 다른 버전이면 AI에게 대상 DB·버전을 알려 주세요. 연결 방식이 읽기만 · 이름 가리기면 목록만 보여 주고 바꾸지 않습니다. 그 밖에 AI가 테이블 · 컬럼 이름 하나를 바꾸면 지우기 + 추가로 반영될 수 있습니다.
 
 ## 데이터 저장 위치
 
