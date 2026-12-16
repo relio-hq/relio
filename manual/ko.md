@@ -101,7 +101,7 @@ Relio는 ERMaster(`.erm`) 파일을 그대로 열고 저장하는 ERD·데이터
 
 - **설계 검사**: 편집할 때마다 모델을 검사해 캔버스 테이블 머리에 표시(오류 ●·경고 ▲)를, 컬럼 줄에 물결 밑줄을 그립니다. 마우스를 올리면 내용이 보입니다. 참고(i)는 기본으로 문제 목록에만 있고, 보기 › 참고도 캔버스에 표시로 캔버스에도 그립니다. 표시 전체는 보기 › 설계 검사 표시로 끄고 켭니다. 상태 표시줄의 "문제" 단추는 오류·경고 수만 세고, 없으면 숨습니다. 오류는 DDL을 실행하면 실패할 문제, 경고는 고치는 게 좋은 문제, 참고는 알아 두면 좋은 것입니다. 어느 것도 저장·내보내기를 막지 않습니다.
 - **검사 규칙**: 기본 키 없음, FK에 인덱스 없음, 이름이 같은 컬럼끼리 형식이 다름, 예약어 이름(테이블·컬럼·인덱스·시퀀스·트리거), 물리명 비어 있음, 형식 비어 있음, 같은 이름 테이블, 물리명에 한글·공백 등, DB가 받지 않는 관계 동작(예: Oracle의 ON UPDATE CASCADE), UUID를 담기에 짧은 컬럼, 그리고 컬럼 없음·중복 이름 같은 기존 검사. 설명 비어 있음·논리명 비어 있음·이어지지 않은 테이블은 기본으로 꺼져 있어 설정 › 설계 검사에서 켭니다.
-- **개인정보 점검**: 컬럼 이름(물리명·논리명)과 형식·길이로 자주 걸리는 것만 경고합니다. 비밀번호 컬럼이 해시를 담기에 짧음(bcrypt는 60자, 32·40자는 MD5·SHA-1 길이), 주민등록번호가 평문 길이(13~20자)나 숫자 형식, 카드·계좌번호가 평문 길이나 숫자 형식, 카드 보안코드(CVC·CVV) 컬럼, 이름·설명에 암호화 표시가 없는 바이오정보(지문·얼굴 등). 컬럼 설명에 "암호화"·"encrypted"·"hash"가 있으면 주민등록번호·카드·계좌·바이오정보는 보지 않습니다. 근거는 「개인정보의 안전성 확보조치 기준」 제7조와 OWASP 비밀번호 저장 안내입니다. 이름만 보고 짐작하는 것이라 "의심"이며, 실제로 어떻게 저장하는지 확인해 보세요. `PWD_CHG_DT`처럼 날짜·여부·횟수·유형·코드·ID를 뜻하는 낱말이 있는 이름은 보지 않습니다. 여권·운전면허·외국인등록번호, 비밀값 컬럼의 기본값은 참고로 기본 꺼짐입니다. 결과는 파일에 적지 않고 열 때마다 계산합니다. 개인정보 컬럼 목록이 필요하면 문제 목록에서 그 줄들을 선택하고(규칙별로 묶으면 쉽습니다) 오른쪽 클릭으로 Markdown/CSV 복사를 씁니다(공식 서식은 아님). 맞지 않는 문제는 "여기서 예외로"로 숨깁니다. 아래 둘은 경고급이지만 기본 꺼짐이라 설정 › 설계 검사(명령줄 `relio lint --enable`, AI 연결 `lint`의 `enable`)에서 켭니다.
+- **개인정보 점검**: 컬럼 이름(물리명·논리명)과 형식·길이로 자주 걸리는 것만 경고합니다. 비밀번호 컬럼이 해시를 담기에 짧음(bcrypt는 60자, 32·40자는 MD5·SHA-1 길이), 주민등록번호가 평문 길이(13~20자)나 숫자 형식, 카드·계좌번호가 평문 길이나 숫자 형식, 카드 보안코드(CVC·CVV) 컬럼, 이름·설명에 암호화 표시가 없는 바이오정보(지문·얼굴 등). 컬럼 설명에 "암호화"·"encrypted"·"hash"가 있으면 주민등록번호·카드·계좌·바이오정보는 보지 않습니다. 근거는 「개인정보의 안전성 확보조치 기준」 제7조와 OWASP 비밀번호 저장 안내입니다. 이름만 보고 짐작하는 것이라 "의심"이며, 실제로 어떻게 저장하는지 확인해 보세요. `PWD_CHG_DT`처럼 날짜·여부·횟수·유형·코드·ID를 뜻하는 낱말이 있는 이름은 보지 않습니다. 여권·운전면허·외국인등록번호, 비밀값 컬럼의 기본값은 참고로 기본 꺼짐입니다. 결과는 파일에 적지 않고 열 때마다 계산합니다. 개인정보 컬럼 목록이 필요하면 문제 목록에서 그 줄들을 선택하고(규칙별로 묶으면 쉽습니다) 오른쪽 클릭으로 Markdown/CSV 복사를 씁니다(공식 서식은 아님). 맞지 않는 문제는 "여기서 예외로"로 숨깁니다. 아래 둘도 경고급입니다. "암호화 표시 컬럼이 짧음"은 기본으로 켜져 있어 끄려면 설정 › 설계 검사(명령줄 `relio lint --disable`)에서 끕니다. "토큰·키 평문 의심"은 기본 꺼짐이라 설정 › 설계 검사(명령줄 `relio lint --enable`, AI 연결 `lint`의 `enable`)에서 켭니다.
 - **암호화 표시 컬럼이 짧음**: 이름·설명에 암호화 표시(`ENC`·`ENCRYPTED`·`CIPHER`, "암호화"·"암호문")가 있는데 암호문을 담기에 짧거나 숫자 형식인 컬럼. 블록 암호(AES-CBC 등)는 16바이트 블록 단위로 패딩하므로 짧은 평문도 16바이트, Base64로 24자(IV를 붙이면 44자)이고, 주민등록번호는 24자, 카드번호는 44자보다 짧으면 알립니다. 암호화 키·방식·대상 칸, 해시 칸, 길이 없는 문자 형식·바이너리는 보지 않습니다. 형식을 지키는 암호화(FPE)라면 예외로 숨깁니다.
 - **토큰·키 평문 의심**: 토큰·세션 키·API 키·클라이언트 시크릿으로 보이는데 문자 44자(SHA-256 해시 Base64, AES와 IV 암호문 Base64)보다 짧은 컬럼. 32·40자는 해시 길이일 수 있어 빼고, 카드 대체 토큰·푸시·기기·CSRF·페이지 토큰과 만료·종류·ID 칸은 보지 않습니다.
 - **문제 목록**: 심각도별로 켜고 끄고, 이름으로 거르고, 규칙별로 묶습니다. 항목의 **고치기** 단추(예: FK 인덱스 만들기, 형식 맞추기)나 규칙 머리의 **모두 고치기**로 한 번에 고치며, 실행 취소 한 번으로 돌아갑니다. Ctrl·Shift로 여러 줄을 선택하고 오른쪽 클릭하면 고치기·예외·Markdown/CSV 복사가 있습니다. 참고 문제는 규칙마다 한 줄로 접혀 있고 누르면 펼쳐집니다. 캔버스에서 객체를 오른쪽 클릭하면 메뉴 맨 아래 "문제 (n) ▸"에서도 고칠 수 있습니다.
@@ -159,6 +159,7 @@ Relio는 ERMaster(`.erm`) 파일을 그대로 열고 저장하는 ERD·데이터
 - **가져오기**: 파일 › 가져오기 › DB에서: 접속 → 스키마 선택 → 객체 선택 → 문서에 넣기. 같은 이름이 있으면 건너뛰기·이름 바꾸기·덮어쓰기를 선택합니다. 번역 사전으로 논리명을 채울 수 있습니다. 가져오기 전체가 실행 취소 한 번입니다.
 - **DB로 내보내기**: 파일 › DB로 내보내기…(도구 막대에도 있음): 실행할 SQL을 먼저 보여 주고, 지원하는 DB는 한 트랜잭션으로 실행해 중간에 실패하면 되돌립니다.
 - **다른 파일에서 가져오기**: 파일 › 가져오기 › 파일에서: 다른 `.erm`의 객체를 선택해 넣습니다.
+- **DB와 비교**: 파일 › 비교·병합 › DB와 비교…: 접속 → 스키마·범위(모델 전체 · 카테고리 · 선택한 테이블) → 읽기. 모델과 실제 DB가 어디가 다른지 테이블마다 보여 줍니다(모델에만 있음 · DB에만 있음 · 다름). **DB는 읽기만 하고 아무것도 바꾸지 않습니다**. 구조를 조회하는 문장만 보내고, 지원하는 DB는 읽을 때마다 읽기 전용 트랜잭션을 열었다가 닫습니다(SQLite는 파일을 읽기 전용으로 엽니다). 조회 하나가 60초를 넘으면 멈추고 그 객체는 "읽지 못한 것"으로 둡니다. 실행 단추는 없습니다. 형식 별칭(`int4`와 `integer` 등), 기본값 표기, 대소문자처럼 같은 뜻인 차이는 차이로 보지 않습니다. 줄을 두 번 누르면 캔버스의 그 테이블로 갑니다. 리포트는 Markdown · HTML · JSON으로 내보내고, 모델 전체를 읽었으면 **변경 SQL 만들기…**로 DB를 모델에 맞추는 SQL을 만들어 복사하거나 파일로 저장합니다(실행하지 않음, 검토한 뒤 직접 실행하세요). 접속 창과 암호는 DB에서 가져오기와 같고, 문서에 적힌 접속 정보는 바꾸지 않습니다. 리포트에는 서버 주소와 사용자 이름이 들어가니 밖에 돌리기 전에 확인하세요(암호는 들어가지 않습니다).
 - **바로 접속**: PostgreSQL · MySQL · MariaDB · SQL Server · SQLite는 앱에 드라이버가 들어 있어 따로 설치할 것이 없습니다.
 - **Oracle**: Oracle 웹사이트에서 Oracle Instant Client(Basic 또는 Basic Light)를 내려받아 압축을 풀고, 그 폴더(`oci.dll`이 있는 폴더)를 도구 › 설정 › DB 연결의 "Oracle Instant Client 폴더"에 등록합니다. 등록하지 않으면 PATH에서 찾습니다.
 - **DB2 · Informix · MS Access**: 그 DB의 ODBC 드라이버를 설치하고 접속 창에서 DSN이나 드라이버 이름(ODBC 데이터 원본 관리자에 보이는 이름)을 지정합니다. DB마다 기본 드라이버 이름은 도구 › 설정 › DB 연결에서 정합니다. 드라이버 **파일**(`.dll`)을 직접 쓰려면 그곳에 등록해야 합니다.
@@ -203,6 +204,7 @@ relio lint model.erm --format markdown --fail-on error
 relio rename model.erm --style snake --tables ORDERS
 relio db test --db PostgreSQL --server localhost --database app --user dev --password-env PGPASSWORD
 relio db import --db MySQL --database shop --user dev --output shop.erm
+relio db diff model.erm --conn "운영 읽기" --password-from-store --format markdown --output db-diff.md
 ```
 
 - **내보내기 종류**: `ddl` · `image` · `html` · `excel` · `testdata` · `dictionary` · `translation` · `java` · `dbml` · `mermaid` · `markdown` · `json`. 옵션을 주지 않으면 `.erm`에 저장된 마지막 내보내기 설정을 씁니다.
@@ -228,9 +230,10 @@ git config merge.relio.driver '"C:/Users/<사용자>/AppData/Local/Relio/relio.e
 git config merge.relio.driver "relio merge %O %A %B -o %A --label-base %S --label-ours %X --label-theirs %Y"
 ```
 
-- **`relio lint`**: `relio lint 모델.erm`. `--format text|markdown|json`, `--output`(기본 `-` 표준 출력), `--fail-on error|warning|info|none`(이 심각도 이상 문제가 있으면 종료 코드 6, 기본 warning), `--disable`·`--only`(쉼표로 구분한 규칙 ID, 예: `pk-missing`, `fk-no-index`, `reserved-word`, `privacy-password`), `--enable`(기본으로 꺼진 규칙 켜기, 예: `description-empty`, `logical-name-empty`, `isolated-table`, `privacy-encrypted-length`, `privacy-token-plain`), `--db-version`, `--lang`. 앱에서 예외로 한 것은 적용되지 않으므로(어느 PC에서나 같은 결과) 규칙은 `--disable`로 끕니다. `relio export ddl`도 DDL 실행을 실패하게 하는 오류가 있으면 표준 오류에 한 줄 알립니다.
+- **`relio lint`**: `relio lint 모델.erm`. `--format text|markdown|json`, `--output`(기본 `-` 표준 출력), `--fail-on error|warning|info|none`(이 심각도 이상 문제가 있으면 종료 코드 6, 기본 warning), `--disable`·`--only`(쉼표로 구분한 규칙 ID, 예: `pk-missing`, `fk-no-index`, `reserved-word`, `privacy-password`), `--enable`(기본으로 꺼진 규칙 켜기, 예: `description-empty`, `logical-name-empty`, `isolated-table`, `privacy-token-plain`), `--db-version`, `--lang`. 앱에서 예외로 한 것은 적용되지 않으므로(어느 PC에서나 같은 결과) 규칙은 `--disable`로 끕니다. `relio export ddl`도 DDL 실행을 실패하게 하는 오류가 있으면 표준 오류에 한 줄 알립니다.
 - **`relio rename`**: `relio rename 모델.erm`. 모델 › 물리명 일괄 변환과 같은 계산으로 물리명을 한꺼번에 바꿉니다. `--style upper-snake|snake|camel|pascal|upper|lower`(기본 upper-snake), `--from-logical`(논리명을 파일의 단어 사전으로 나눠 다시 만들기), `--tables`(쉼표로 구분한 테이블·뷰 이름, 없으면 전체), `--names all|tables|columns`, `--format text|markdown|json`, `--output`, `--db-product`·`--db-version`(예약어·길이 상한을 볼 대상 DB·버전, 없으면 파일의 DB와 그 최소 버전), `--no-sort`(정렬 저장 끄기), `--lang`. **기본은 미리 보기**라 바뀔 목록과 사전에 없는 단어만 보여 주고 파일은 그대로입니다. 파일을 바꾸려면 `--write`(그 파일에 저장) 또는 `--write-to 새파일.erm`(원래 파일은 그대로, 이미 있는 파일은 `--force`가 있어야 덮어씀)을 줍니다. 저장하면 참조가 깨지는 결과는 쓰지 않습니다. 막힌 줄(겹치는 이름, 예약어, 사전에 없는 단어 등)은 빼고 바꿉니다. 명령줄에는 실행 취소가 없으니 Git 등으로 되돌릴 수 있게 두세요. 단어 사전은 앱에서 고칩니다.
-- **`relio db`**: `test`(접속 시험) · `export`(DB로 내보내기) · `import`(DB에서 가져오기) · `roundtrip`(왕복 시험). 암호는 `--password-env <환경 변수>`로 넘깁니다.
+- **`relio db`**: `test`(접속 시험) · `export`(DB로 내보내기) · `import`(DB에서 가져오기) · `roundtrip`(왕복 시험) · `diff`(DB와 비교). 암호는 `--password-env <환경 변수>`로 넘깁니다.
+- **`relio db diff`**: `relio db diff 모델.erm --conn <저장한 연결 이름>` 또는 `--db <종류>`와 접속 옵션. DB는 읽기만 하고 아무것도 바꾸지 않습니다. `--schema`(여러 번), `--category <이름>` 또는 `--table <이름>`(여러 번)으로 범위를 좁히고, `--format text|markdown|html|json`, `--output`(없으면 표준 출력), `--alter-out <파일>`(모델 전체를 비교할 때 DB를 모델에 맞추는 변경 SQL을 파일로만 씀, 실행하지 않음). 종료 코드는 차이가 없으면 0, 있으면 4, DB에 접속하지 못했거나 일부를 읽지 못했으면 7입니다.
 - `relio --help`, `relio export <종류> --help`, `relio import --help`, `relio diff --help`, `relio merge --help`, `relio lint --help`, `relio rename --help`, `relio db <명령> --help`, `relio mcp --help`로 옵션을 봅니다. 출력 언어는 앱 언어를 따르고, `RELIO_LANG`(ko · en · ja · zh)로 바꿀 수 있습니다.
 
 | 종료 코드 | 뜻 |
@@ -239,9 +242,10 @@ git config merge.relio.driver "relio merge %O %A %B -o %A --label-base %S --labe
 | 1 | 입력·옵션 오류(가져오기: 테이블을 하나도 찾지 못함, `--strict`에서 경고) |
 | 2 | 출력 쓰기 실패(가져오기: `--force` 없이 이미 있는 `.erm`) |
 | 3 | 이 DB로 바꿀 수 없음 |
-| 4 | 차이 있음(`db roundtrip`, `diff --exit-code`) |
+| 4 | 차이 있음(`db roundtrip`, `diff --exit-code`, `db diff`) |
 | 5 | 병합 충돌이 남음(`merge`) |
 | 6 | `--fail-on` 단계 이상 문제가 있음(`lint`) |
+| 7 | DB에 접속하지 못했거나 일부를 읽지 못함(`db diff`) |
 
 ## AI 도구 연결 (MCP)
 
