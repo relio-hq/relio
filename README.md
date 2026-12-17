@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/relio-logo.svg" width="96" alt="Relio"></p>
+<p align="center"><img src="assets/dachshund-dark-square.svg" width="96" alt="Relio"></p>
 
 # Relio
 
