@@ -13,6 +13,17 @@ Open ERMaster `.erm` files as they are, catch design problems as you draw, and g
 
 <p align="center"><sub>Draw a table → rename in place → connect a relationship (foreign key added) → DDL preview (the animations show the Korean interface)</sub></p>
 
+<table>
+<tr>
+<td width="50%" valign="top"><a href="assets/screens/check-ask-en.png"><img src="assets/screens/check-ask-en.png" alt="The problem list with a money column in a floating-point type expanded, and Copy request for AI with all of these on the rule header"></a><br><b>Design check</b> — finds mistakes and copies a fix request for your AI tool</td>
+<td width="50%" valign="top"><a href="assets/screens/ai-review-en.png"><img src="assets/screens/ai-review-en.png" alt="Reviewing an AI change in the merge tab first and choosing which conflicting value to take"></a><br><b>Preview AI changes</b> — look first, then choose what goes in</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="assets/screens/compare-en.png"><img src="assets/screens/compare-en.png" alt="The compare view of two models with Generate migration SQL open, showing ALTER statements for only what changed"></a><br><b>Only what changed</b> — compare two models and get the ALTER</td>
+<td width="50%" valign="top"><a href="assets/screens/lines-en.png"><img src="assets/screens/lines-en.png" alt="The same model's connection lines before tidying (left) and after making all connection lines right-angled (right)"></a><br><b>Tidy connection lines</b> — right-angled in one go, tables stay put</td>
+</tr>
+</table>
+
 > Please try it and [tell us what you find](#report-a-problem--suggest-an-idea). See [CHANGELOG.md](CHANGELOG.md) for changes in each version (Korean). The installed version gets newer versions from inside Relio.
 
 ## Work with your AI tool
@@ -54,6 +65,8 @@ Open `.erm` files without Eclipse and save them in the same format. Teammates st
 
 No primary key, a foreign key without an index, reserved words and more are checked after every edit. Fix a problem with one button in the problem list, or ignore it. Nothing is blocked, and ignores are recorded on this PC, not in the `.erm`.
 
+It also catches money kept in a floating-point type (float, double) and dates kept as text. **Copy request for AI** copies a short note with where and how to fix it, ready to paste into your AI tool.
+
 Columns that should not be kept in plain text, such as passwords, resident registration numbers and card numbers, are flagged too, guessed from names and lengths. **Convert physical names** previews and changes the naming style of physical names (UPPER_SNAKE, camelCase and so on) in one go.
 
 ## 12 databases, version-aware
@@ -63,7 +76,7 @@ Columns that should not be kept in plain text, such as passwords, resident regis
 Pick the target database and version and the DDL preview updates right away. Import a model from a database, export to it, and generate change SQL (ALTER) from the difference between two models.
 
 <details>
-<summary><b>More that makes drawing easier</b> — column suggestions, find, connection highlighting</summary>
+<summary><b>More that makes drawing easier</b> — column suggestions, find, connection highlighting, neighbor view</summary>
 
 **Type a column name and get the columns you already use.** Accepting one fills the name, type and length at once.
 
@@ -76,6 +89,10 @@ Pick the target database and version and the DDL preview updates right away. Imp
 **Hover to highlight only the connected lines, tables and columns.**
 
 <p align="center"><img src="assets/screens/hover.gif" width="860" alt="Hovering over a table and a foreign key column highlights the connected lines, tables and referenced column, with a tooltip"></p>
+
+**In a big model, Neighbor view (Ctrl+Shift+F) keeps only the selected table and the tables linked to it sharp.** Press it again to widen by one step.
+
+<p align="center"><img src="assets/screens/focus-en.png" width="860" alt="The Book table selected with Neighbor view on — only linked tables are sharp, the rest fade, and the status bar shows the Neighbor view step 1 chip"></p>
 
 </details>
 
@@ -97,10 +114,11 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Safe** — undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
 | ✅ | **Storage** — see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
 | ✅ | **Updates** — a single chip at the end of the status bar when a new version is out; the installed version downloads it ahead and offers "Restart to update" |
-| ✅ | **Comfortable** — 6 themes (light, dark, Cherry blossom, Lavender, Catppuccin Mocha, Frost, one accent color per theme), Korean and English interface, custom shortcuts, built-in user guide |
+| ✅ | **Small helps** — see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table |
+| ✅ | **Comfortable** — pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow Windows, Korean and English interface, custom shortcuts, built-in user guide |
 | ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
 
-Besides light and dark there are four more themes. Below is Lavender, a violet theme.
+The default theme is Dachs, in the colors of the logo. Below is Lavender, a violet theme.
 
 <p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="The bookstore model in the Lavender theme — the selected book table's border and the tool buttons in the violet accent color"></p>
 
