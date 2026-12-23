@@ -55,6 +55,8 @@ claude mcp add --scope user relio -- relio mcp
 
 For other AI tools and all options, see the [user guide](manual/en.md#ai-tool-connection-mcp).
 
+**An AI chat works too, with no connection.** Paste the answer from an AI chat such as ChatGPT into **Edit › Paste AI answer…**: Relio picks out the SQL and compares it with your model. A short plain-language summary of what changes comes first (risky changes, such as a column being dropped, at the top), and you apply only what you pick. To ask, right-click a table › **Copy prompt for AI** copies the selected tables and the tables linked to them, ready to paste into the chat.
+
 ## Your ERMaster files, as they are
 
 Open `.erm` files without Eclipse and save them in the same format. Teammates still on ERMaster can keep working on the same files, and opening and saving alone causes no diffs.
@@ -68,6 +70,8 @@ No primary key, a foreign key without an index, reserved words and more are chec
 It also catches money kept in a floating-point type (float, double) and dates kept as text. **Copy request for AI** copies a short note with where and how to fix it, ready to paste into your AI tool.
 
 Columns that should not be kept in plain text, such as passwords, resident registration numbers and card numbers, are flagged too, guessed from names and lengths. **Convert physical names** previews and changes the naming style of physical names (UPPER_SNAKE, camelCase and so on) in one go.
+
+Load a public data standard (word, term and domain CSV files) in **Settings › Design check › Load standard…** and it also finds words not in the standard, forbidden words, synonyms to replace and terms with a different type. The same word is grouped into one row with a count.
 
 ## 12 databases, version-aware
 
@@ -107,18 +111,18 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Live databases** — import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite) |
 | ✅ | **Documents** — Excel table definitions (ERMaster templates work too), HTML, images, Markdown, Java, test data |
 | ✅ | **Other formats** — import SQL (`pg_dump`, `mysqldump`), DBML, Mermaid and Markdown; export DBML, Mermaid and JSON |
-| ✅ | **Design check** — primary keys, indexes, reserved words and target database syntax, a personal data check, and Convert physical names |
+| ✅ | **Design check** — primary keys, indexes, reserved words and target database syntax, a personal data check, naming checks against a public data standard, and Convert physical names |
 | ✅ | **Compare and merge** — compare two models, compare and export points in change history, change SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
 | ✅ | **Command line** — `relio export`, `import`, `diff`, `merge`, `lint`, `db` and `mcp`, with exit codes for builds and CI |
 | ✅ | **Workflow** — reopen the tabs you had open, move around with the hand tool, open the folder of an exported file, a target database version per file |
 | ✅ | **Safe** — undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
 | ✅ | **Storage** — see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
 | ✅ | **Updates** — a single chip at the end of the status bar when a new version is out; the installed version downloads it ahead and offers "Restart to update" |
-| ✅ | **Small helps** — see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table |
+| ✅ | **Small helps** — see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table, preview an AI chat answer and pick what goes in |
 | ✅ | **Comfortable** — pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow Windows, Korean and English interface, custom shortcuts, built-in user guide |
 | ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
 
-The default theme is Dachs, in the colors of the logo. Below is Lavender, a violet theme.
+The default theme is Dachs: calm neutral grays with the brown of the logo as an accent. Below is Lavender, a violet theme.
 
 <p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="The bookstore model in the Lavender theme — the selected book table's border and the tool buttons in the violet accent color"></p>
 
