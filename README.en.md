@@ -77,7 +77,7 @@ Load a public data standard (word, term and domain CSV files) in **Settings › 
 
 <p align="center"><img src="assets/screens/ddl-preview.png" width="860" alt="The DDL export dialog with a PostgreSQL 17 preview"></p>
 
-Pick the target database and version and the DDL preview updates right away. Import a model from a database, export to it, and generate change SQL (ALTER) from the difference between two models.
+Pick the target database and version and the DDL preview updates right away. Import a model from a database, export to it, and generate change SQL (ALTER) from the difference between two models. If the database has no foreign keys, **Model › Find likely relationships…** shows columns that match by name and type, with the reason, and creates relationships only for the ones you pick.
 
 <details>
 <summary><b>More that makes drawing easier</b> — column suggestions, find, connection highlighting, neighbor view</summary>
@@ -108,7 +108,7 @@ Pick the target database and version and the DDL preview updates right away. Imp
 |---|---|
 | ✅ | **ER diagrams** — tables, views, relationships (1:N, N:M, self-referencing), notes, categories (view several together), word dictionary, column groups |
 | ✅ | **DDL for 12 databases** — PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2, H2, HSQLDB, SQLite, Informix, MS Access, standard SQL, with version-specific syntax |
-| ✅ | **Live databases** — import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite) |
+| ✅ | **Live databases** — import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite), find likely relationships in databases without foreign keys |
 | ✅ | **Documents** — Excel table definitions (ERMaster templates work too), HTML, images, Markdown, Java, test data |
 | ✅ | **Other formats** — import SQL (`pg_dump`, `mysqldump`), DBML, Mermaid and Markdown; export DBML, Mermaid and JSON |
 | ✅ | **Design check** — primary keys, indexes, reserved words and target database syntax, a personal data check, naming checks against a public data standard, and Convert physical names |

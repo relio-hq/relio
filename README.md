@@ -77,7 +77,7 @@ Eclipse 없이 `.erm`을 열고 같은 형식으로 저장해요. 팀에 ERMaste
 
 <p align="center"><img src="assets/screens/ddl-preview.png" width="860" alt="DDL 내보내기 창과 PostgreSQL 17 미리보기"></p>
 
-대상 DB와 버전을 고르면 DDL 미리보기가 바로 바뀌어요. DB에서 모델을 가져오고, DB로 내보내고, 두 모델의 차이로 변경 SQL(ALTER)도 만들어요.
+대상 DB와 버전을 고르면 DDL 미리보기가 바로 바뀌어요. DB에서 모델을 가져오고, DB로 내보내고, 두 모델의 차이로 변경 SQL(ALTER)도 만들어요. 외래 키가 없는 DB라면 **모델 › 관계 후보 찾기…**가 이름과 형식이 맞는 컬럼을 까닭과 함께 보여 줘요. 고른 것만 관계로 이어요.
 
 <details>
 <summary><b>그릴 때 편한 점 더 보기</b> — 컬럼 추천, 초성 찾기, 연결 강조, 이웃 보기</summary>
@@ -108,7 +108,7 @@ Eclipse 없이 `.erm`을 열고 같은 형식으로 저장해요. 팀에 ERMaste
 |---|---|
 | ✅ | **ERD 그리기** — 테이블·뷰·관계(1:N·N:M·재귀)·노트·카테고리(여러 개 함께 보기), 단어 사전, 그룹 컬럼 |
 | ✅ | **DDL 12가지 DB** — PostgreSQL·MySQL·MariaDB·Oracle·SQL Server·DB2·H2·HSQLDB·SQLite·Informix·MS Access·표준 SQL, 버전별 문법 |
-| ✅ | **DB 연동** — DB에서 가져오기·DB로 내보내기(PostgreSQL·MySQL·MariaDB·SQL Server·SQLite는 드라이버 내장) |
+| ✅ | **DB 연동** — DB에서 가져오기·DB로 내보내기(PostgreSQL·MySQL·MariaDB·SQL Server·SQLite는 드라이버 내장), 외래 키 없는 DB에서 관계 후보 찾기 |
 | ✅ | **문서 내보내기** — Excel 테이블 정의서(ERMaster 템플릿도 그대로)·HTML·이미지·Markdown·Java·테스트 데이터 |
 | ✅ | **다른 형식 주고받기** — SQL(`pg_dump`·`mysqldump`)·DBML·Mermaid·Markdown 가져오기, DBML·Mermaid·JSON 내보내기 |
 | ✅ | **설계 검사** — 기본 키·인덱스·예약어·대상 DB 문법, 개인정보 컬럼 점검, 공공 데이터 표준으로 이름 점검, 물리명 일괄 변환 |
