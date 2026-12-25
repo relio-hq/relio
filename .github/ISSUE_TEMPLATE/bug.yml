@@ -17,8 +17,8 @@ body:
   - type: input
     id: os
     attributes:
-      label: Windows 버전 / Windows version
-      placeholder: "Windows 11 23H2"
+      label: 운영 체제 버전 / System version
+      placeholder: "Windows 11 23H2 / macOS 15"
   - type: dropdown
     id: sample
     attributes:

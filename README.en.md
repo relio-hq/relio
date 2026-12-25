@@ -7,7 +7,7 @@
 **A modern, lightweight ERD modeling tool.**
 Open ERMaster `.erm` files as they are, catch design problems as you draw, and generate DDL for 12 databases — no Eclipse needed. Ask your own AI tool for a change and see it right in the window.
 
-**[Download](../../releases/latest)** · **[Relio website ↗](https://relio-hq.github.io/relio/en/)** · [Quick start ↗](https://relio-hq.github.io/relio/en/quick/start) · [User guide](manual/en.md)
+**[Download — Windows · macOS (beta)](../../releases/latest)** · **[Relio website ↗](https://relio-hq.github.io/relio/en/)** · [Quick start ↗](https://relio-hq.github.io/relio/en/quick/start) · [User guide](manual/en.md)
 
 <p align="center"><img src="assets/screens/demo-edit.gif" width="860" alt="Drawing tables, naming them, connecting a relationship that adds a foreign key column, then opening the DDL preview"></p>
 
@@ -30,7 +30,7 @@ Open ERMaster `.erm` files as they are, catch design problems as you draw, and g
 
 <p align="center"><img src="assets/screens/ai-work-en.gif" width="860" alt="While the connected AI reads the model, the canvas edge glows and "AI working" appears; then the change is applied with the changed tables and columns highlighted, and AI change history in the notice shows the before and after values"></p>
 
-Ask your own AI tool (Claude Code, for example) in plain words, and it reads and changes your Relio model. The changes show up right away in the Relio window, with the changed tables highlighted. One Ctrl+Z takes them back, and the file changes only when you save.
+Ask your own AI tool (Claude Code, for example) in plain words, and it reads and changes your Relio model. The changes show up right away in the Relio window, with the changed tables highlighted. One Ctrl+Z (⌘Z on a Mac) takes them back, and the file changes only when you save.
 
 <p align="center"><img src="assets/screens/ai-en.png" width="860" alt="The AI changes tab on the right, with an AI change expanded to show before and after values, and the added and changed columns marked on the canvas"></p>
 
@@ -86,7 +86,7 @@ Pick the target database and version and the DDL preview updates right away. Imp
 
 <p align="center"><img src="assets/screens/suggest.gif" width="860" alt="Typing PUB in the column dialog lists PUBLISHED_ON and PUBLISHER_ID above the field; accepting one with Down and Enter fills the name and type at once"></p>
 
-**Ctrl+F highlights every match, and finds Korean names by their initial consonants.**
+**Ctrl+F (⌘F on a Mac) highlights every match, and finds Korean names by their initial consonants.**
 
 <p align="center"><img src="assets/screens/find.gif" width="860" alt="Typing initial consonants in the find bar highlights every order table and dims the rest; Enter moves between results"></p>
 
@@ -94,7 +94,7 @@ Pick the target database and version and the DDL preview updates right away. Imp
 
 <p align="center"><img src="assets/screens/hover.gif" width="860" alt="Hovering over a table and a foreign key column highlights the connected lines, tables and referenced column, with a tooltip"></p>
 
-**In a big model, Neighbor view (Ctrl+Shift+F) keeps only the selected table and the tables linked to it sharp.** Press it again to widen by one step.
+**In a big model, Neighbor view (Ctrl+Shift+F, or ⇧⌘F on a Mac) keeps only the selected table and the tables linked to it sharp.** Press it again to widen by one step.
 
 <p align="center"><img src="assets/screens/focus-en.png" width="860" alt="The Book table selected with Neighbor view on — only linked tables are sharp, the rest fade, and the status bar shows the Neighbor view step 1 chip"></p>
 
@@ -119,7 +119,7 @@ Pick the target database and version and the DDL preview updates right away. Imp
 | ✅ | **Storage** — see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
 | ✅ | **Updates** — a single chip at the end of the status bar when a new version is out; the installed version downloads it ahead and offers "Restart to update" |
 | ✅ | **Small helps** — see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table, preview an AI chat answer and pick what goes in |
-| ✅ | **Comfortable** — pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow Windows, Korean and English interface, custom shortcuts, built-in user guide |
+| ✅ | **Comfortable** — pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow your system, Korean and English interface, custom shortcuts, built-in user guide |
 | ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
 
 The default theme is Dachs: calm neutral grays with the brown of the logo as an accent. Below is Lavender, a violet theme.
@@ -130,7 +130,7 @@ The default theme is Dachs: calm neutral grays with the brown of the logo as an 
 
 - **Check before saving**: the file changes only when you save. If another program changed the file in the meantime, Relio asks before writing over it. If you choose to overwrite, the file from before is kept in the backup folder.
 - **Automatic backup and recovery**: unsaved edits are backed up every few minutes (5 by default). If Relio stopped unexpectedly, it offers to recover the next time it starts.
-- **When you shut down the PC**: if you shut down or sign out of Windows with unsaved edits, Relio leaves a backup before it closes and offers to recover next time.
+- **When you shut down the PC**: if you shut down or sign out with unsaved edits, Relio leaves a backup before it closes and offers to recover next time.
 - **Cleaning up older backups**: older backups are removed automatically after 30 days. Backups of open documents and unrecovered edits are kept, and the newest backup of each document always stays. You can also see and clean them up in Settings › Storage.
 
 <p align="center"><img src="assets/screens/storage-en.png" width="860" alt="Settings › Storage showing the size of each group, such as automatic backups and AI change history, with unrecovered and open-document backups shown separately"></p>
@@ -143,25 +143,48 @@ The default theme is Dachs: calm neutral grays with the brown of the logo as an 
 
 ## Install
 
-Install with a single Windows installer, **`Relio_<version>_x64-setup.exe`**. Relio is free.
+Relio runs on Windows and Mac. The Mac version is a beta. Relio is free.
+
+| System | Supported | File to download |
+|---|---|---|
+| Windows | Windows 10 and 11 (64-bit) | `Relio_<version>_x64-setup.exe` (or `Relio_<version>_x64_portable.zip` to use it without installing) |
+| macOS (beta) | Apple silicon (M1 or later), macOS 14 or later. Intel Macs are not supported at this time | `Relio_<version>_aarch64_beta.dmg` |
+
+### Windows
 
 1. Download the latest installer from **[Releases](../../releases/latest)** and run it. To use Relio without installing, download `Relio_<version>_x64_portable.zip`, extract it and run `relio.exe`.
 2. If Windows shows **"Windows protected your PC"** on first run, click **More info → Run anyway**. The installer is not code-signed yet, which causes this warning. Make sure you downloaded it from this repository.
 3. Choose the installer language and whether to open `.erm` files with Relio.
 
-- Supported: Windows 10 and 11 (64-bit).
 - **Updates**: when a new version is out, a chip appears at the end of the status bar. The installed version downloads it ahead; click the chip and Relio asks about unsaved work, then installs and restarts. The portable version's chip takes you to the download page.
 - **No administrator rights needed.** Relio installs for the current user only.
 - To run `relio` from a terminal or an AI tool, turn on **"Use relio from the command line"** on the last page of the installer (off by default). If you leave it off, or use the portable version, copy the full path from the Command line tab of **Tools › Command line & AI connection**.
 - Microsoft Edge WebView2 is built into Windows 10 and 11. If it is missing, the installer downloads it — the only time an internet connection is needed.
 - To uninstall, remove Relio in Windows Settings › Apps. Settings, connections and backups (`%APPDATA%\Relio`) are kept for a reinstall.
 
+### macOS (beta)
+
+1. Download `Relio_<version>_aarch64_beta.dmg` from **[Releases](../../releases/latest)**, open it and drag Relio to the **Applications** folder.
+2. Open Relio from Applications. If a message says the app can't be verified, click **Done**. Don't click **Move to Trash**.
+3. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+4. If you're asked again, click **Open Anyway** (or **Open**) and enter your Mac login password. After that, Relio opens normally.
+
+- **Why does this happen?** Relio is not registered with Apple yet. macOS asks before it opens an app like this for the first time. Make sure you downloaded it from this repository.
+- **I don't see Open Anyway.** The button is there for about an hour after you try to open the app. Open Relio again, then go back to settings.
+- **It says the app is damaged.** The download may be broken. Download it again. If the message comes back, let us know.
+- If your work Mac blocks apps like this, ask your IT administrator.
+- **Updates**: install them from inside Relio, as on Windows. Relio must be in the Applications folder. It can't update while it runs from the dmg.
+- Shortcuts use ⌘ instead of Ctrl (⌘S to save, ⌘F to find).
+- To run `relio` from a terminal or an AI tool, click **Install relio in the command line** on the Command line tab of **Tools › Command line & AI connection**.
+- To uninstall, move Relio from Applications to the Trash. Settings, connections and backups (`~/Library/Application Support/Relio`) are kept for a reinstall.
+- This is a beta that has only been through automated tests so far, not hands-on use. If something looks wrong, please [report it](#report-a-problem--suggest-an-idea).
+
 ## Getting started
 
 New to Relio? Follow the **[quick start ↗](https://relio-hq.github.io/relio/en/quick/start)** on the website.
 
 - **Try a sample** — "Open sample" on the start screen. Download: [PostgreSQL](assets/samples/bookstore-postgresql.erm) · [MySQL](assets/samples/membership-mysql.erm)
-- **Open a file** — Ctrl+O, or drag an `.erm` file onto the window
+- **Open a file** — Ctrl+O (⌘O on a Mac), or drag an `.erm` file onto the window
 - **Generate SQL** — File › Export › DDL
 
 ## Differences from ERMaster
@@ -181,7 +204,7 @@ Shortcuts, database connections, merging and design checks, the command line, AI
 
 ## Report a problem · Suggest an idea
 
-- Open an **[issue](../../issues/new/choose)** with the "Bug" or "Idea" form. In the app, **Help › Report a problem** opens the bug form with your Relio version and Windows version filled in (or use "Copy report details" if you can't use GitHub).
+- Open an **[issue](../../issues/new/choose)** with the "Bug" or "Idea" form. In the app, **Help › Report a problem** opens the bug form with your Relio version and system version filled in (or use "Copy report details" if you can't use GitHub).
 - If the app froze or closed unexpectedly, use **"Copy recent log"** in the Report a problem window to copy the diagnostic log (it contains no file contents, names or paths) and paste it into the issue. It helps us find the cause much faster.
 - First check whether **the same problem happens with a sample file**. If it does, we can fix it much faster.
 - **Don't attach company `.erm` files or screenshots.** The table structure itself is company information. If a file causes the problem, try to reproduce it with a sample file, or use **"Save copy with hidden names…"** in the Report a problem window to make a copy without names and descriptions (only the structure stays) and attach it as a zip file.
@@ -195,4 +218,4 @@ Relio is free for individuals and companies. You may share the unmodified instal
 ---
 
 Relio is a separate tool, not affiliated with ERMaster. It was written from scratch without using ERMaster source code and is only compatible with the ERMaster file format (.erm). ERMaster is a project of its developers.
-Windows, PostgreSQL, MySQL, Oracle and other product names are trademarks of their respective owners.
+Windows, macOS, PostgreSQL, MySQL, Oracle and other product names are trademarks of their respective owners.

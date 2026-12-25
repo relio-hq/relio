@@ -11,7 +11,7 @@
 7. 이 조건은 바뀔 수 있고, 바뀌면 새 버전과 함께 알려 드려요. 이미 받은 버전은 받을 때의 조건을 따라요.
 
 Relio는 ERMaster와 관계없는 별개의 도구입니다. ERMaster의 소스 코드를 쓰지 않고 새로 만들었으며, ERMaster 파일 형식(.erm)과 호환되도록 했을 뿐입니다. ERMaster는 그 개발자들의 프로젝트입니다.
-Windows·PostgreSQL·MySQL·Oracle 등 제품 이름은 각 소유자의 상표입니다.
+Windows·macOS·PostgreSQL·MySQL·Oracle 등 제품 이름은 각 소유자의 상표입니다.
 
 ## English
 
@@ -24,4 +24,4 @@ Windows·PostgreSQL·MySQL·Oracle 등 제품 이름은 각 소유자의 상표�
 7. These terms may change; changes will be announced with a new version. A version you already have stays under the terms it came with.
 
 Relio is a separate tool, not affiliated with ERMaster. It was written from scratch without using ERMaster source code and is only compatible with the ERMaster file format (.erm). ERMaster is a project of its developers.
-Windows, PostgreSQL, MySQL, Oracle and other product names are trademarks of their respective owners.
+Windows, macOS, PostgreSQL, MySQL, Oracle and other product names are trademarks of their respective owners.
