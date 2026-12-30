@@ -164,14 +164,13 @@ Relio runs on Windows and Mac. The Mac version is a beta. Relio is free.
 
 ### macOS (beta)
 
-1. Download `Relio_<version>_aarch64_beta.dmg` from **[Releases](../../releases/latest)**, open it and drag Relio to the **Applications** folder.
-2. Open Relio from Applications. If a message says the app can't be verified, click **Done**. Don't click **Move to Trash**.
-3. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-4. If you're asked again, click **Open Anyway** (or **Open**) and enter your Mac login password. After that, Relio opens normally.
+> **Version 1.12.2 for Mac is on its way.** Until then, download [1.12.1](https://github.com/relio-hq/relio/releases/tag/v1.12.1). It needs your permission the first time: open Relio, click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-- **Why does this happen?** Relio is not registered with Apple yet. macOS asks before it opens an app like this for the first time. Make sure you downloaded it from this repository.
-- **I don't see Open Anyway.** The button is there for about an hour after you try to open the app. Open Relio again, then go back to settings.
-- **It says the app is damaged.** The download may be broken. Download it again. If the message comes back, let us know.
+1. Download `Relio_<version>_aarch64_beta.dmg` from **[Releases](../../releases/latest)**, open it and drag Relio to the **Applications** folder.
+2. Open Relio from Applications. The first time, macOS asks if you want to open an app downloaded from the internet. Click **Open**.
+
+- Relio has passed Apple's automatic malware check, so you don't need to allow it in System Settings.
+- **It says the app can't be verified or is damaged.** Versions up to 1.12.1 were not registered with Apple and showed this message. Download the latest version. If the message comes back, let us know.
 - If your work Mac blocks apps like this, ask your IT administrator.
 - **Updates**: install them from inside Relio, as on Windows. Relio must be in the Applications folder. It can't update while it runs from the dmg.
 - Shortcuts use ⌘ instead of Ctrl (⌘S to save, ⌘F to find).
