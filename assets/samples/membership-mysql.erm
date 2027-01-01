@@ -3264,7 +3264,7 @@
 			</connections>
 			<physical_name>COMMON_CODE</physical_name>
 			<logical_name>공통 코드</logical_name>
-			<description>코드 그룹 안의 코드 (식별 관계 — 그룹 ID + 코드 값)</description>
+			<description>코드 그룹 안의 코드 (식별 관계: 그룹 ID + 코드 값)</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>
@@ -3622,7 +3622,7 @@
 			</connections>
 			<physical_name>AUDIT_LOG</physical_name>
 			<logical_name>감사 로그</logical_name>
-			<description>관리 작업 기록 (사용자를 지워도 기록은 남김 — SET NULL)</description>
+			<description>관리 작업 기록 (사용자를 지워도 기록은 남김: SET NULL)</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>
@@ -3918,7 +3918,7 @@
 			</connections>
 			<physical_name>V_ROLE_MENU</physical_name>
 			<logical_name>역할별 메뉴</logical_name>
-			<description>역할마다 보이는 메뉴 (상위 메뉴 번호 포함 — 화면에서 트리로 조립)</description>
+			<description>역할마다 보이는 메뉴 (상위 메뉴 번호 포함, 화면에서 트리로 조립)</description>
 			<sql>SELECT r.ROLE_CODE, m.MENU_ID, m.PARENT_MENU_ID, m.MENU_NAME, m.MENU_URL, m.SORT_ORDER, rm.CAN_WRITE&#x0A;FROM ROLE_MENU rm&#x0A;JOIN APP_ROLE r ON r.ROLE_ID = rm.ROLE_ID&#x0A;JOIN MENU m ON m.MENU_ID = rm.MENU_ID&#x0A;WHERE m.IS_VISIBLE = 1 AND rm.CAN_READ = 1</sql>
 			<columns>
 				<normal_column>
@@ -4067,7 +4067,7 @@
 			</color>
 			<connections>
 			</connections>
-			<text>꾸며낸 회원·권한 관리 샘플입니다.&#x0A;비밀번호는 해시만 저장합니다 — 샘플 값은 자리 표시입니다.&#x0A;테스트 데이터는 [초기] 기본 데이터 → 시험 - 일반 사용자 순서로 넣으세요.</text>
+			<text>꾸며낸 회원·권한 관리 샘플입니다.&#x0A;비밀번호는 해시만 저장합니다. 샘플 값은 자리 표시입니다.&#x0A;테스트 데이터는 [초기] 기본 데이터 → 시험 - 일반 사용자 순서로 넣으세요.</text>
 		</note>
 	</contents>
 	<column_groups>

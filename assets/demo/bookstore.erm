@@ -772,7 +772,7 @@
 			</connections>
 			<physical_name>GENRE</physical_name>
 			<logical_name>장르</logical_name>
-			<description>도서 분류 — 상위 장르를 가리켜 계층을 이룸</description>
+			<description>도서 분류. 상위 장르를 가리켜 계층을 이룸</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>

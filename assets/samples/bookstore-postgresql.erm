@@ -991,7 +991,7 @@
 			<binary>false</binary>
 			<args></args>
 			<char_semantics>false</char_semantics>
-			<description>고객에게 보이는 번호 — 시퀀스 ORDER_NO_SEQ</description>
+			<description>고객에게 보이는 번호 (시퀀스 ORDER_NO_SEQ)</description>
 			<logical_name>주문 접수 번호</logical_name>
 			<physical_name>ORDER_NO</physical_name>
 			<type>bigint</type>
@@ -3018,7 +3018,7 @@
 			</connections>
 			<physical_name>REVIEW</physical_name>
 			<logical_name>서평</logical_name>
-			<description>회원이 쓴 도서 서평 — 한 회원은 도서마다 하나</description>
+			<description>회원이 쓴 도서 서평 (한 회원은 도서마다 하나)</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>
@@ -3420,7 +3420,7 @@
 			</connections>
 			<physical_name>ORDER_ITEM</physical_name>
 			<logical_name>주문 상품</logical_name>
-			<description>주문에 담긴 도서 (식별 관계 — 주문 번호 + 항목 순번)</description>
+			<description>주문에 담긴 도서 (식별 관계: 주문 번호 + 항목 순번)</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>
@@ -3575,7 +3575,7 @@
 			</connections>
 			<physical_name>PAYMENT</physical_name>
 			<logical_name>결제</logical_name>
-			<description>주문 하나에 결제 하나 (1:1 — 주문 번호 UNIQUE)</description>
+			<description>주문 하나에 결제 하나 (1:1, 주문 번호 UNIQUE)</description>
 			<constraint></constraint>
 			<primary_key_name></primary_key_name>
 			<option></option>

@@ -157,7 +157,7 @@ Relio는 ERMaster(`.erm`) 파일을 그대로 열고 저장하는 ERD·데이터
 
 ## 내보내기
 
-- 파일 › 내보내기에서 종류를 선택합니다. 이미지·Excel·HTML·테스트 데이터·Java·DDL에서 선택한 설정은 문서에 저장됩니다(창 아래 작은 표시 "이 파일에 저장", Java의 형식·JPA 선택만 이 PC에). 단어 사전·번역 사전은 설정을 기억하지 않습니다. 파일을 만들면 창 오른쪽 아래에 알림이 잠깐 뜨고, "폴더 열기"를 누르면 탐색기(macOS는 Finder)에서 그 파일을 선택한 채 폴더가 열립니다(다른 이름으로 저장·이름 가린 사본 저장도 같습니다).
+- 파일 › 내보내기에서 종류를 선택합니다. 이미지·Excel·HTML·테스트 데이터·Java·DDL에서 선택한 설정은 문서에 저장됩니다(창 아래 작은 표시 "이 설정은 모델 파일에 기억돼요", Java의 형식·JPA 선택만 이 PC에). 단어 사전·번역 사전은 설정을 기억하지 않습니다. 파일을 만들면 창 오른쪽 아래에 알림이 잠깐 뜨고, "폴더 열기"를 누르면 탐색기(macOS는 Finder)에서 그 파일을 선택한 채 폴더가 열립니다(다른 이름으로 저장·이름 가린 사본 저장도 같습니다).
 - **Excel**: 내장 템플릿 4종(한국어 테이블 정의서·영어·일본어·중국어)과 사용자 템플릿(`.xlsx`·ERMaster `.xls`). 출력은 `.xlsx`입니다. 사용자 템플릿은 도구 › 설정 › Excel 템플릿에 등록하고, 내장 템플릿을 파일로 저장해 고쳐 쓸 수 있습니다.
 - **HTML**: 인터넷 없이 보는 정적 문서(그림·테이블·컬럼·인덱스).
 - **이미지**: PNG · JPG · BMP · SVG, 여백과 카테고리별 그림.
@@ -172,7 +172,7 @@ Relio는 ERMaster(`.erm`) 파일을 그대로 열고 저장하는 ERD·데이터
 - **Mermaid**: GitHub · 노션 등이 그림으로 보여 주는 `erDiagram`. 논리명을 별칭으로, 카테고리마다 파일 따로 만들 수 있습니다.
 - **Markdown 문서**: 목차 · Mermaid 그림 · 테이블마다 컬럼 · 외래 키 · 인덱스 표가 있는 정의서. 표만 내보내거나 카테고리별로 묶을 수 있습니다.
 - **모델 JSON**: 모델 전체를 JSON으로(구조를 설명하는 JSON Schema 포함, 명령줄 `--print-schema`). 다른 도구와 연결할 때 씁니다.
-- 이 내보내기들의 마지막 설정은 이 PC의 앱 설정에 파일별로 기억합니다. 문서(`.erm`)는 바뀌지 않으므로 내보내도 "변경됨"이 되지 않습니다(창 아래 작은 표시 "이 PC에 저장").
+- 이 내보내기들의 마지막 설정은 이 PC의 앱 설정에 파일별로 기억합니다. 문서(`.erm`)는 바뀌지 않으므로 내보내도 "변경됨"이 되지 않습니다(창 아래 작은 표시 "이 설정은 이 PC에 기억돼요").
 - **가져오기**: 파일 › 가져오기 › SQL·DBML·Mermaid·Markdown에서. 파일을 선택하거나 글을 붙여넣고, 형식(자동 판별 · SQL · DBML · Mermaid · Markdown)과 SQL 방언(PostgreSQL · MySQL/MariaDB · Oracle · SQL Server · 표준 SQL, 자동 판별)을 선택합니다. `pg_dump`·`mysqldump`·SSMS 스크립트·Oracle DDL처럼 `CREATE TABLE`이 든 파일을 그대로 읽습니다.
 - **가져올 곳**: 새 문서(이름 없는 새 탭) 또는 현재 문서에 병합. 병합할 때 이름이 같은 테이블이 있으면 덮어쓰기 · 건너뛰기 · 이름 바꿔 추가를 선택합니다. 병합 전체가 실행 취소 한 번입니다.
 - **미리 보기**: 문서에 넣기 전에 찾은 테이블 · 컬럼 · 관계 · 인덱스 수와 경고를 봅니다. 가져온 뒤에는 결과 창에 경고(줄 · 열 · 내용 · 건너뛴 글)가 나오고 "목록 복사"로 복사할 수 있으며, 문제 목록에도 남습니다.
@@ -251,10 +251,10 @@ relio db diff model.erm --conn "운영 읽기" --password-from-store --format ma
 
 git config merge.relio.name "Relio model merge"
 
-# Windows (Git Bash) — 설치된 relio.exe 전체 경로
+# Windows (Git Bash): 설치된 relio.exe 전체 경로
 git config merge.relio.driver '"C:/Users/<사용자>/AppData/Local/Relio/relio.exe" merge %O %A %B -o %A --label-base %S --label-ours %X --label-theirs %Y'
 
-# macOS — 응용 프로그램 폴더의 Relio
+# macOS: 응용 프로그램 폴더의 Relio
 git config merge.relio.driver '"/Applications/Relio.app/Contents/MacOS/relio" merge %O %A %B -o %A --label-base %S --label-ours %X --label-theirs %Y'
 
 # relio가 PATH에 있을 때
@@ -300,12 +300,12 @@ Claude Code · Codex · Gemini CLI 같은 **내 AI 도구**가 Relio 모델을 �
 3. **AI 도구 안에서 첫 요청**: 예를 들어 "Relio로 shop.erm의 테이블 구성을 설명해 줘", "이 폴더의 요구사항 문서를 읽고 ERD 초안을 만들어 Relio에 열어 줘", "선택한 테이블에 감사 컬럼을 추가해 줘". Relio를 말하지 않아도 대개 `.erm` · 테이블 · 컬럼 · 인덱스 요청이면 AI 도구가 Relio 도구를 씁니다. Claude Code에서는 추천 질문이 `/mcp__relio__explain_model` 같은 슬래시 명령으로도 보입니다.
 
 ```
-# Claude Code (터미널에서 — AI 도구를 띄우는 폴더가 AI가 볼 수 있는 폴더)
+# Claude Code (터미널에서. AI 도구를 띄우는 폴더가 AI가 볼 수 있는 폴더)
 claude mcp add --scope user relio -- relio mcp
 claude mcp add --scope user relio -- "C:\Users\<사용자>\AppData\Local\Relio\relio.exe" mcp --root "C:\work\models" --anonymize
 claude mcp list
 
-# Claude Desktop (claude_desktop_config.json) · Cursor (.cursor/mcp.json) — 같은 꼴, --root 필수
+# Claude Desktop (claude_desktop_config.json) · Cursor (.cursor/mcp.json): 같은 꼴, --root 필수
 { "mcpServers": { "relio": { "command": "C:\\Users\\<사용자>\\AppData\\Local\\Relio\\relio.exe", "args": ["mcp", "--root", "C:\\work\\models"] } } }
 
 # Codex (터미널에서, 범위 없음)
