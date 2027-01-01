@@ -5,9 +5,9 @@
 **한국어** · [English](README.en.md)
 
 **가볍고 현대적인 ERD 모델링 도구.**
-ERMaster `.erm` 파일을 그대로 열고, 그리는 동안 설계를 검사하고, 12가지 DB의 DDL까지 — Eclipse 없이. 내 AI 도구에 말로 요청해 고치면 창에 바로 보여요.
+ERMaster `.erm` 파일을 그대로 열고, 그리는 동안 설계를 검사하고, 12가지 DB의 DDL까지 만들어요. Eclipse는 필요 없어요. 내 AI 도구에 말로 요청해 고치면 창에 바로 보여요.
 
-**[내려받기 — Windows · macOS(시험판)](../../releases/latest)** · **[Relio 웹사이트 ↗](https://relio-hq.github.io/relio/)** · [빠른 시작 ↗](https://relio-hq.github.io/relio/quick/start) · [사용 설명서](manual/ko.md)
+**[내려받기 (Windows · macOS 시험판)](../../releases/latest)** · **[Relio 웹사이트 ↗](https://relio.matstudio.dev/)** · [빠른 시작 ↗](https://relio.matstudio.dev/quick/start) · [사용 설명서](manual/ko.md)
 
 <p align="center"><img src="assets/screens/demo-edit.gif" width="860" alt="테이블을 그리고 이름을 붙인 뒤 관계를 이으면 외래 키 컬럼이 생기고, DDL 미리보기를 여는 모습"></p>
 
@@ -15,12 +15,12 @@ ERMaster `.erm` 파일을 그대로 열고, 그리는 동안 설계를 검사하
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="assets/screens/check-ask.png"><img src="assets/screens/check-ask.png" alt="문제 목록에서 금액 컬럼을 실수형으로 둔 경고를 펼치고, 규칙 머리의 모두 담아 부탁할 말 복사 단추가 보이는 모습"></a><br><b>설계 검사</b> — 실수를 찾고, 고칠 말을 복사해 AI에 바로 부탁해요</td>
-<td width="50%" valign="top"><a href="assets/screens/ai-review.png"><img src="assets/screens/ai-review.png" alt="AI 변경안을 병합 탭에서 먼저 보고, 충돌한 값 가운데 넣을 것을 고르는 모습"></a><br><b>AI 변경안 미리보기</b> — 먼저 보고 골라 넣어요</td>
+<td width="50%" valign="top"><a href="assets/screens/check-ask.png"><img src="assets/screens/check-ask.png" alt="문제 목록에서 금액 컬럼을 실수형으로 둔 경고를 펼치고, 규칙 머리의 모두 담아 AI에게 보낼 요청 복사 단추가 보이는 모습"></a><br><b>설계 검사</b>: 그리는 동안 실수를 찾고, 고쳐 달라는 요청을 복사해 AI에 맡겨요</td>
+<td width="50%" valign="top"><a href="assets/screens/ai-review.png"><img src="assets/screens/ai-review.png" alt="AI 변경안을 병합 탭에서 먼저 보고, 충돌한 값 가운데 넣을 것을 고르는 모습"></a><br><b>AI 변경안 미리보기</b>: 먼저 보고 골라 넣어요</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="assets/screens/compare.png"><img src="assets/screens/compare.png" alt="두 모델 비교 화면에서 변경 SQL 만들기 창을 열어 바뀐 것만 ALTER 문으로 나온 모습"></a><br><b>비교해서 바뀐 것만</b> — 두 모델의 차이로 ALTER를 만들어요</td>
-<td width="50%" valign="top"><a href="assets/screens/lines.png"><img src="assets/screens/lines.png" alt="같은 모델의 연결선을 정리하기 전(왼쪽)과 모든 연결선을 직각으로 정리한 뒤(오른쪽)"></a><br><b>연결선 정리</b> — 한 번에 직각으로, 테이블은 그 자리에</td>
+<td width="50%" valign="top"><a href="assets/screens/compare.png"><img src="assets/screens/compare.png" alt="두 모델 비교 화면에서 변경 SQL 만들기 창을 열어 바뀐 것만 ALTER 문으로 나온 모습"></a><br><b>비교해서 바뀐 것만</b>: 차이만 ALTER로 만들고, 확실하지 않은 것은 남겨 두고 알려요</td>
+<td width="50%" valign="top"><a href="assets/screens/lines.png"><img src="assets/screens/lines.png" alt="같은 모델의 연결선을 정리하기 전(왼쪽)과 모든 연결선을 직각으로 정리한 뒤(오른쪽)"></a><br><b>연결선 정리</b>: 한 번에 직각으로, 테이블은 그 자리에</td>
 </tr>
 </table>
 
@@ -55,7 +55,7 @@ claude mcp add --scope user relio -- relio mcp
 
 다른 AI 도구의 등록 방법과 옵션은 [사용 설명서](manual/ko.md#ai-도구-연결-mcp)에 있어요.
 
-**연결 없이 AI 채팅만 써도 돼요.** ChatGPT 같은 AI 채팅이 준 답을 **편집 › AI 답 붙여넣기**…에 붙여넣으면 SQL만 골라 지금 모델과 비교해 보여 줘요. 바뀌는 것을 위쪽에 쉬운 말로 짧게 요약하고(컬럼이 지워지는 것처럼 조심할 변경이 먼저), 넣을 것만 골라 적용해요. 물어볼 때는 테이블을 오른쪽 클릭 › **AI에게 물을 내용 복사**로 고른 테이블과 이어진 테이블을 붙여넣을 글로 복사해요.
+**연결 없이 AI 채팅만 써도 돼요.** ChatGPT 같은 AI 채팅이 준 답을 **편집 › AI 답 붙여넣기**…에 붙여넣으면 SQL만 골라 지금 모델과 비교해 보여 줘요. 바뀌는 것을 위쪽에 쉬운 말로 짧게 요약하고(컬럼이 지워지는 것처럼 조심할 변경이 먼저), 넣을 것만 골라 적용해요. 물어볼 때는 테이블을 오른쪽 클릭 › **AI에게 보낼 요청 복사**를 누르면 고른 테이블의 SQL과 이어진 테이블 이름이 붙여넣을 글로 복사돼요.
 
 ## 쓰던 ERMaster 파일 그대로
 
@@ -67,7 +67,7 @@ Eclipse 없이 `.erm`을 열고 같은 형식으로 저장해요. 팀에 ERMaste
 
 기본 키 없음, 인덱스 없는 외래 키, 예약어 이름 같은 문제를 편집할 때마다 검사해요. 문제 목록에서 단추 하나로 고치거나 예외로 둬요. 무엇도 막지 않고, 예외는 `.erm`이 아니라 이 PC에 기록해요.
 
-돈을 실수형(float·double)으로, 날짜를 글자(text)로 둔 실수도 찾아요. **부탁할 말 복사**를 누르면 고칠 곳과 방향을 정리한 글이 복사돼서 내 AI 도구에 그대로 붙여넣으면 돼요.
+돈을 실수형(float·double)으로, 날짜를 글자(text)로 둔 실수도 찾아요. **AI에게 보낼 요청 복사**를 누르면 고칠 곳과 방향을 정리한 글이 복사돼서 내 AI 도구에 그대로 붙여넣으면 돼요.
 
 비밀번호·주민등록번호·카드번호처럼 평문으로 두면 안 되는 컬럼도 이름과 길이로 짐작해 알려 줘요. 물리명 표기(대문자_스네이크, 카멜 등)는 **물리명 일괄 변환**으로 미리 보고 한 번에 바꿔요.
 
@@ -77,10 +77,14 @@ Eclipse 없이 `.erm`을 열고 같은 형식으로 저장해요. 팀에 ERMaste
 
 <p align="center"><img src="assets/screens/ddl-preview.png" width="860" alt="DDL 내보내기 창과 PostgreSQL 17 미리보기"></p>
 
-대상 DB와 버전을 고르면 DDL 미리보기가 바로 바뀌어요. DB에서 모델을 가져오고, DB로 내보내고, 두 모델의 차이로 변경 SQL(ALTER)도 만들어요. 외래 키가 없는 DB라면 **모델 › 관계 후보 찾기**…가 이름과 형식이 맞는 컬럼을 까닭과 함께 보여 줘요. 고른 것만 관계로 이어요.
+대상 DB와 버전을 고르면 DDL 미리보기가 바로 바뀌어요. DB에서 모델을 가져오고, DB로 바로 내보낼 수도 있어요.
+
+이미 쓰고 있는 DB라면 **바뀐 것만** 반영하세요. 두 모델을 비교하거나 **파일 › 비교·병합 › DB와 비교**…로 모델과 실제 DB를 비교해 변경 SQL(ALTER)을 만들어요. 이름을 바꾼 것인지 지운 것인지 확실하지 않으면 바로 지우지 않고 확인할 것으로 남겨요. Relio는 이 SQL을 실행하지 않으니, 읽어 보고 직접 실행하세요.
+
+외래 키가 없는 DB라면 **모델 › 관계 후보 찾기**…가 이름과 형식이 맞는 컬럼을 까닭과 함께 보여 줘요. 고른 것만 관계로 이어요.
 
 <details>
-<summary><b>그릴 때 편한 점 더 보기</b> — 컬럼 추천, 초성 찾기, 연결 강조, 이웃 보기</summary>
+<summary><b>그릴 때 편한 점 더 보기</b>: 컬럼 추천, 초성 찾기, 연결 강조, 이웃 보기</summary>
 
 **컬럼 이름을 치면 이미 쓰던 컬럼을 추천해요.** 받으면 이름·형식·길이가 한 번에 채워져요.
 
@@ -106,25 +110,25 @@ Eclipse 없이 `.erm`을 열고 같은 형식으로 저장해요. 팀에 ERMaste
 
 | | 기능 |
 |---|---|
-| ✅ | **ERD 그리기** — 테이블·뷰·관계(1:N·N:M·재귀)·노트·카테고리(여러 개 함께 보기), 단어 사전, 그룹 컬럼 |
-| ✅ | **DDL 12가지 DB** — PostgreSQL·MySQL·MariaDB·Oracle·SQL Server·DB2·H2·HSQLDB·SQLite·Informix·MS Access·표준 SQL, 버전별 문법 |
-| ✅ | **DB 연동** — DB에서 가져오기·DB로 내보내기(PostgreSQL·MySQL·MariaDB·SQL Server·SQLite는 드라이버 내장), 외래 키 없는 DB에서 관계 후보 찾기 |
-| ✅ | **문서 내보내기** — Excel 테이블 정의서(ERMaster 템플릿도 그대로)·HTML·이미지·Markdown·Java·테스트 데이터 |
-| ✅ | **다른 형식 주고받기** — SQL(`pg_dump`·`mysqldump`)·DBML·Mermaid·Markdown 가져오기, DBML·Mermaid·JSON 내보내기 |
-| ✅ | **설계 검사** — 기본 키·인덱스·예약어·대상 DB 문법, 개인정보 컬럼 점검, 공공 데이터 표준으로 이름 점검, 물리명 일괄 변환 |
-| ✅ | **비교·병합** — 두 모델 비교, 변경 내역 시점끼리 비교·내보내기, 변경 SQL(ALTER, PostgreSQL·MySQL·MariaDB·SQL Server·Oracle), 테이블·컬럼 단위 병합, Git 이력 보기 |
-| ✅ | **명령줄** — `relio export`·`import`·`diff`·`merge`·`lint`·`db`·`mcp`, 빌드·CI용 종료 코드 |
-| ✅ | **작업 흐름** — 껐다 켜면 열던 탭 그대로, 손 도구로 화면 옮기기, 내보낸 파일의 폴더 바로 열기, 파일마다 대상 DB 버전 |
-| ✅ | **안전하게** — 모든 편집 실행 취소, 자동 백업과 복구(PC를 끌 때도 백업), 망가진 파일도 고칠 수 있는 데까지 고쳐서 열기 |
-| ✅ | **저장 공간** — Relio가 이 PC에 쓰는 공간을 묶음별로 보고 지우기, 지난 백업은 30일 뒤 저절로 정리 |
-| ✅ | **업데이트** — 새 버전이 나오면 상태 표시줄 끝에 칩 하나, 설치판은 미리 받아 두고 "다시 시작해서 업데이트" |
-| ✅ | **작은 도움** — 컬럼이 쓰이는 곳 보기, 지운 뒤 함께 영향받는 것 알림, 보기만 할 문서는 읽기 전용으로 잠그기, 복사한 테이블을 Excel에 표로 붙여넣기, AI 채팅의 답을 미리 보고 골라 넣기 |
-| ✅ | **편하게** — 낮 테마(닥스·하늘·벚꽃·라벤더)와 밤 테마(닥스·하늘·라벤더·서리)를 따로 고르고 운영 체제 밝기에 맞춰 바뀌게, 한국어·영어 화면, 단축키 바꾸기, 앱 안 사용 설명서 |
-| ✅ | **인터넷 없이·무료** — 그리기·검사·내보내기는 오프라인으로 동작하고, Relio는 사용 기록이나 파일 내용을 밖으로 보내지 않아요 |
+| ✅ | **ERD 그리기**: 테이블·뷰·관계(1:N·N:M·재귀)·노트·카테고리(여러 개 함께 보기), 단어 사전, 그룹 컬럼 |
+| ✅ | **DDL 12가지 DB**: PostgreSQL·MySQL·MariaDB·Oracle·SQL Server·DB2·H2·HSQLDB·SQLite·Informix·MS Access·표준 SQL, 버전별 문법 |
+| ✅ | **DB 연동**: DB에서 가져오기·DB로 내보내기(PostgreSQL·MySQL·MariaDB·SQL Server·SQLite는 드라이버 내장), 모델과 실제 DB 비교, 외래 키 없는 DB에서 관계 후보 찾기 |
+| ✅ | **문서 내보내기**: Excel 테이블 정의서(ERMaster 템플릿도 그대로)·HTML·이미지·Markdown·Java·테스트 데이터 |
+| ✅ | **다른 형식 주고받기**: SQL(`pg_dump`·`mysqldump`)·DBML·Mermaid·Markdown 가져오기, DBML·Mermaid·JSON 내보내기 |
+| ✅ | **설계 검사**: 기본 키·인덱스·예약어·대상 DB 문법, 개인정보 컬럼 점검, 공공 데이터 표준으로 이름 점검, 물리명 일괄 변환 |
+| ✅ | **비교·병합**: 두 모델 비교, 변경 내역 시점끼리 비교·내보내기, 변경 SQL(ALTER, PostgreSQL·MySQL·MariaDB·SQL Server·Oracle), 테이블·컬럼 단위 병합, Git 이력 보기 |
+| ✅ | **명령줄**: `relio export`·`import`·`diff`·`merge`·`lint`·`db`·`mcp`, 빌드·CI용 종료 코드 |
+| ✅ | **작업 흐름**: 껐다 켜면 열던 탭 그대로, 손 도구로 화면 옮기기, 내보낸 파일의 폴더 바로 열기, 파일마다 대상 DB 버전 |
+| ✅ | **안전하게**: 모든 편집 실행 취소, 자동 백업과 복구(PC를 끌 때도 백업), 망가진 파일도 고칠 수 있는 데까지 고쳐서 열기 |
+| ✅ | **저장 공간**: Relio가 이 PC에 쓰는 공간을 묶음별로 보고 지우기, 지난 백업은 30일 뒤 저절로 정리 |
+| ✅ | **업데이트**: 새 버전이 나오면 한 번 알리고 상태 표시줄 끝에 표시해요. 설치판은 미리 받아 두고 "다시 시작해서 업데이트" 한 번이면 끝 |
+| ✅ | **작은 도움**: 컬럼이 쓰이는 곳 보기, 지운 뒤 함께 영향받는 것 알림, 보기만 할 문서는 읽기 전용으로 잠그기, 복사한 테이블을 Excel에 표로 붙여넣기, AI 채팅의 답을 미리 보고 골라 넣기 |
+| ✅ | **편하게**: 낮 테마(닥스·하늘·벚꽃·라벤더)와 밤 테마(닥스·하늘·라벤더·서리)를 따로 고르고 운영 체제 밝기에 맞춰 바뀌게, 한국어·영어 화면, 단축키 바꾸기, 앱 안 사용 설명서 |
+| ✅ | **인터넷 없이·무료**: 그리기·검사·내보내기는 오프라인으로 동작하고, Relio는 사용 기록이나 파일 내용을 밖으로 보내지 않아요 |
 
 기본 테마는 차분한 회색에 로고의 갈색을 포인트로 쓴 닥스예요. 아래는 보라 계열의 라벤더 테마예요.
 
-<p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="라벤더 테마로 서점 모델을 연 화면 — 고른 도서 테이블의 테두리와 도구 단추가 보라색 강조 색으로 표시된 모습"></p>
+<p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="라벤더 테마로 서점 모델을 연 화면. 고른 도서 테이블의 테두리와 도구 단추가 보라색 강조 색으로 표시된 모습"></p>
 
 ## 내 편집은 이렇게 지켜요
 
@@ -156,7 +160,7 @@ Windows와 Mac에서 쓸 수 있어요. Mac용은 시험판이에요. 무료예�
 2. 처음 실행할 때 Windows가 **"Windows의 PC 보호"** 창을 띄우면 **추가 정보 → 실행**을 누르세요. Relio 설치 파일은 아직 코드 서명을 하지 않아서 나오는 경고예요. 받은 곳이 맞는지 먼저 확인하세요.
 3. 설치 언어를 고르고, `.erm` 파일을 Relio로 열지 고르면 끝이에요.
 
-- **업데이트**: 새 버전이 나오면 상태 표시줄 끝에 칩이 생겨요. 설치판은 미리 받아 두었다가 칩을 누르면 저장할 것을 물은 뒤 설치하고 다시 시작해요. 포터블(zip)은 칩에서 내려받기 페이지로 가요.
+- **업데이트**: 새 버전 확인을 켜 두면 새 버전이 나왔을 때 알려 줘요. 설치판은 미리 받아 두고, 알림의 **다시 시작해서 업데이트**나 상태 표시줄 끝의 표시를 누르면 저장할 것을 물은 뒤 설치하고 다시 열어요. 직접 껐다 켜는 것으로는 업데이트되지 않아요. 포터블(zip)은 내려받기 페이지로 가요.
 - **관리자 권한이 필요 없어요.** 지금 사용자 계정에만 설치돼요.
 - 터미널이나 AI 도구에서 `relio`를 바로 부르려면 설치 마지막 화면의 **"명령줄에서 relio 쓰기"** 칸을 켜세요(기본은 꺼짐). 켜지 않았거나 포터블(zip)이면 **도구 › 명령줄·AI 연결**의 명령줄 탭에서 전체 경로를 복사해 쓰면 돼요.
 - 화면 표시에 쓰는 Microsoft Edge WebView2는 Windows 10·11에 기본으로 들어 있어요. 빠진 PC라면 설치할 때 받아 오므로 그때만 인터넷이 필요해요.
@@ -165,12 +169,10 @@ Windows와 Mac에서 쓸 수 있어요. Mac용은 시험판이에요. 무료예�
 
 ### macOS (시험판)
 
-> **맥용 1.12.2는 준비 중이고, 되는 대로 더해요.** 그때까지는 [1.12.1](https://github.com/relio-hq/relio/releases/tag/v1.12.1)을 받으세요. 1.12.1은 처음 한 번 허락이 필요해요. Relio를 열어 보고 **완료**를 누른 뒤, **시스템 설정 → 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
-
 1. [**Releases**](../../releases/latest)에서 `Relio_<버전>_aarch64_beta.dmg` 파일을 받아 열고, Relio를 **응용 프로그램** 폴더로 끌어 놓으세요.
 2. 응용 프로그램 폴더에서 Relio를 여세요. 처음 한 번 인터넷에서 받은 앱을 열지 물으면 **열기**를 누르세요.
 
-- Apple의 악성 코드 자동 검사를 통과한 앱이라 따로 허락하지 않아도 열려요.
+- Apple의 악성 코드 자동 검사를 통과한 앱이라 시스템 설정에서 따로 허락하지 않아도 열려요.
 - **"확인할 수 없는 앱"이라거나 "손상되었다"고 나와요.** 1.12.1까지는 Apple에 등록하지 않은 앱이라 이런 창이 떴어요. 최신 버전을 받아 보고, 그래도 나오면 알려 주세요.
 - 회사 Mac이 이런 앱을 막고 있으면 사내 관리자에게 문의하세요.
 - **업데이트**: Windows처럼 앱 안에서 받아요. Relio가 응용 프로그램 폴더에 있어야 해요. dmg 안에서 바로 열면 업데이트할 수 없어요.
@@ -181,11 +183,11 @@ Windows와 Mac에서 쓸 수 있어요. Mac용은 시험판이에요. 무료예�
 
 ## 처음 시작하기
 
-처음이면 웹사이트의 [**빠른 시작 ↗**](https://relio-hq.github.io/relio/quick/start)을 따라 해 보세요.
+처음이면 웹사이트의 [**빠른 시작 ↗**](https://relio.matstudio.dev/quick/start)을 따라 해 보세요.
 
-- **샘플로 바로 써 보기** — 시작 화면의 "샘플 열기". 파일로도 받을 수 있어요: [PostgreSQL](assets/samples/bookstore-postgresql.erm) · [MySQL](assets/samples/membership-mysql.erm)
-- **기존 파일 열기** — Ctrl+O(Mac은 ⌘O), 또는 `.erm` 파일을 창에 끌어다 놓기
-- **SQL 만들기** — 파일 › 내보내기 › DDL
+- **샘플로 바로 써 보기**: 시작 화면의 "샘플 열기". 파일로도 받을 수 있어요: [PostgreSQL](assets/samples/bookstore-postgresql.erm) · [MySQL](assets/samples/membership-mysql.erm)
+- **기존 파일 열기**: Ctrl+O(Mac은 ⌘O), 또는 `.erm` 파일을 창에 끌어다 놓기
+- **SQL 만들기**: 파일 › 내보내기 › DDL
 
 ## ERMaster와 다른 점
 
@@ -200,7 +202,7 @@ Relio는 ERMaster의 기능을 모두 하되, 알려진 문제는 고쳐서 동�
 
 단축키, DB 연결, 병합·설계 검사, 명령줄, AI 도구 연결, 설정·백업이 저장되는 곳, 문제 해결은 **사용 설명서**에 있어요.
 - 앱 안: 도움말 › 사용 설명서
-- 웹: [Relio 웹사이트 ↗](https://relio-hq.github.io/relio/) · [사용 설명서](manual/ko.md) · [User guide (English)](manual/en.md)
+- 웹: [Relio 웹사이트 ↗](https://relio.matstudio.dev/) · [사용 설명서](manual/ko.md) · [User guide (English)](manual/en.md)
 
 ## 문제 알리기 · 아이디어
 

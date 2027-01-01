@@ -5,9 +5,9 @@
 [한국어](README.md) · **English**
 
 **A modern, lightweight ERD modeling tool.**
-Open ERMaster `.erm` files as they are, catch design problems as you draw, and generate DDL for 12 databases — no Eclipse needed. Ask your own AI tool for a change and see it right in the window.
+Open ERMaster `.erm` files as they are, catch design problems as you draw, and generate DDL for 12 databases. No Eclipse needed. Ask your own AI tool for a change and see it right in the window.
 
-**[Download — Windows · macOS (beta)](../../releases/latest)** · **[Relio website ↗](https://relio-hq.github.io/relio/en/)** · [Quick start ↗](https://relio-hq.github.io/relio/en/quick/start) · [User guide](manual/en.md)
+**[Download (Windows · macOS beta)](../../releases/latest)** · **[Relio website ↗](https://relio.matstudio.dev/en/)** · [Quick start ↗](https://relio.matstudio.dev/en/quick/start) · [User guide](manual/en.md)
 
 <p align="center"><img src="assets/screens/demo-edit.gif" width="860" alt="Drawing tables, naming them, connecting a relationship that adds a foreign key column, then opening the DDL preview"></p>
 
@@ -15,12 +15,12 @@ Open ERMaster `.erm` files as they are, catch design problems as you draw, and g
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="assets/screens/check-ask-en.png"><img src="assets/screens/check-ask-en.png" alt="The problem list with a money column in a floating-point type expanded, and Copy request for AI with all of these on the rule header"></a><br><b>Design check</b> — finds mistakes and copies a fix request for your AI tool</td>
-<td width="50%" valign="top"><a href="assets/screens/ai-review-en.png"><img src="assets/screens/ai-review-en.png" alt="Reviewing an AI change in the merge tab first and choosing which conflicting value to take"></a><br><b>Preview AI changes</b> — look first, then choose what goes in</td>
+<td width="50%" valign="top"><a href="assets/screens/check-ask-en.png"><img src="assets/screens/check-ask-en.png" alt="The problem list with a money column in a floating-point type expanded, and Copy prompt for AI with all of these on the rule header"></a><br><b>Design check</b>: finds mistakes as you draw and copies a fix prompt for your AI tool</td>
+<td width="50%" valign="top"><a href="assets/screens/ai-review-en.png"><img src="assets/screens/ai-review-en.png" alt="Reviewing an AI change in the merge tab first and choosing which conflicting value to take"></a><br><b>Preview AI changes</b>: look first, then choose what goes in</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="assets/screens/compare-en.png"><img src="assets/screens/compare-en.png" alt="The compare view of two models with Generate migration SQL open, showing ALTER statements for only what changed"></a><br><b>Only what changed</b> — compare two models and get the ALTER</td>
-<td width="50%" valign="top"><a href="assets/screens/lines-en.png"><img src="assets/screens/lines-en.png" alt="The same model's connection lines before tidying (left) and after making all connection lines right-angled (right)"></a><br><b>Tidy connection lines</b> — right-angled in one go, tables stay put</td>
+<td width="50%" valign="top"><a href="assets/screens/compare-en.png"><img src="assets/screens/compare-en.png" alt="The compare view of two models with Generate migration SQL open, showing ALTER statements for only what changed"></a><br><b>Only what changed</b>: get the ALTER for the differences, with unclear ones left for you to review</td>
+<td width="50%" valign="top"><a href="assets/screens/lines-en.png"><img src="assets/screens/lines-en.png" alt="The same model's connection lines before tidying (left) and after making all connection lines right-angled (right)"></a><br><b>Tidy connection lines</b>: right-angled in one go, tables stay put</td>
 </tr>
 </table>
 
@@ -55,7 +55,7 @@ claude mcp add --scope user relio -- relio mcp
 
 For other AI tools and all options, see the [user guide](manual/en.md#ai-tool-connection-mcp).
 
-**An AI chat works too, with no connection.** Paste the answer from an AI chat such as ChatGPT into **Edit › Paste AI answer…**: Relio picks out the SQL and compares it with your model. A short plain-language summary of what changes comes first (risky changes, such as a column being dropped, at the top), and you apply only what you pick. To ask, right-click a table › **Copy prompt for AI** copies the selected tables and the tables linked to them, ready to paste into the chat.
+**An AI chat works too, with no connection.** Paste the answer from an AI chat such as ChatGPT into **Edit › Paste AI answer…**: Relio picks out the SQL and compares it with your model. A short plain-language summary of what changes comes first (risky changes, such as a column being dropped, at the top), and you apply only what you pick. To ask, right-click a table › **Copy prompt for AI**: it copies the SQL of the selected tables and the names of the tables linked to them, ready to paste into the chat.
 
 ## Your ERMaster files, as they are
 
@@ -67,9 +67,9 @@ Open `.erm` files without Eclipse and save them in the same format. Teammates st
 
 No primary key, a foreign key without an index, reserved words and more are checked after every edit. Fix a problem with one button in the problem list, or ignore it. Nothing is blocked, and ignores are recorded on this PC, not in the `.erm`.
 
-It also catches money kept in a floating-point type (float, double) and dates kept as text. **Copy request for AI** copies a short note with where and how to fix it, ready to paste into your AI tool.
+It also catches money kept in a floating-point type (float, double) and dates kept as text. **Copy prompt for AI** copies a short note with where and how to fix it, ready to paste into your AI tool.
 
-Columns that should not be kept in plain text, such as passwords, resident registration numbers and card numbers, are flagged too, guessed from names and lengths. **Convert physical names** previews and changes the naming style of physical names (UPPER_SNAKE, camelCase and so on) in one go.
+Columns that should not be kept in plain text, such as passwords, resident registration numbers and card numbers, are flagged too, guessed from names and lengths. **Rename physical names** previews and changes the naming style of physical names (UPPER_SNAKE, camelCase and so on) in one go.
 
 Load a public data standard (word, term and domain CSV files) in **Settings › Design check › Load standard…** and it also finds words not in the standard, forbidden words, synonyms to replace and terms with a different type. The same word is grouped into one row with a count.
 
@@ -77,10 +77,14 @@ Load a public data standard (word, term and domain CSV files) in **Settings › 
 
 <p align="center"><img src="assets/screens/ddl-preview.png" width="860" alt="The DDL export dialog with a PostgreSQL 17 preview"></p>
 
-Pick the target database and version and the DDL preview updates right away. Import a model from a database, export to it, and generate change SQL (ALTER) from the difference between two models. If the database has no foreign keys, **Model › Find likely relationships…** shows columns that match by name and type, with the reason, and creates relationships only for the ones you pick.
+Pick the target database and version and the DDL preview updates right away. You can import a model from a database and export straight to one.
+
+For a database already in use, apply **only what changed**. Compare two models, or compare a model with the real database in **File › Compare and merge › Compare with database…**, and get migration SQL (ALTER). When it isn't clear whether something was renamed or removed, Relio leaves it for you to review instead of dropping it. Relio never runs this SQL: read it, then run it yourself.
+
+If the database has no foreign keys, **Model › Find likely relationships…** shows columns that match by name and type, with the reason, and creates relationships only for the ones you pick.
 
 <details>
-<summary><b>More that makes drawing easier</b> — column suggestions, find, connection highlighting, neighbor view</summary>
+<summary><b>More that makes drawing easier</b>: column suggestions, find, connection highlighting, neighbor view</summary>
 
 **Type a column name and get the columns you already use.** Accepting one fills the name, type and length at once.
 
@@ -96,7 +100,7 @@ Pick the target database and version and the DDL preview updates right away. Imp
 
 **In a big model, Neighbor view (Ctrl+Shift+F, or ⇧⌘F on a Mac) keeps only the selected table and the tables linked to it sharp.** Press it again to widen by one step.
 
-<p align="center"><img src="assets/screens/focus-en.png" width="860" alt="The Book table selected with Neighbor view on — only linked tables are sharp, the rest fade, and the status bar shows the Neighbor view step 1 chip"></p>
+<p align="center"><img src="assets/screens/focus-en.png" width="860" alt="The Book table selected with Neighbor view on: only linked tables are sharp, the rest fade, and the status bar shows the Neighbor view step 1 chip"></p>
 
 </details>
 
@@ -106,25 +110,25 @@ Pick the target database and version and the DDL preview updates right away. Imp
 
 | | Feature |
 |---|---|
-| ✅ | **ER diagrams** — tables, views, relationships (1:N, N:M, self-referencing), notes, categories (view several together), word dictionary, column groups |
-| ✅ | **DDL for 12 databases** — PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2, H2, HSQLDB, SQLite, Informix, MS Access, standard SQL, with version-specific syntax |
-| ✅ | **Live databases** — import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite), find likely relationships in databases without foreign keys |
-| ✅ | **Documents** — Excel table definitions (ERMaster templates work too), HTML, images, Markdown, Java, test data |
-| ✅ | **Other formats** — import SQL (`pg_dump`, `mysqldump`), DBML, Mermaid and Markdown; export DBML, Mermaid and JSON |
-| ✅ | **Design check** — primary keys, indexes, reserved words and target database syntax, a personal data check, naming checks against a public data standard, and Convert physical names |
-| ✅ | **Compare and merge** — compare two models, compare and export points in change history, change SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
-| ✅ | **Command line** — `relio export`, `import`, `diff`, `merge`, `lint`, `db` and `mcp`, with exit codes for builds and CI |
-| ✅ | **Workflow** — reopen the tabs you had open, move around with the hand tool, open the folder of an exported file, a target database version per file |
-| ✅ | **Safe** — undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
-| ✅ | **Storage** — see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
-| ✅ | **Updates** — a single chip at the end of the status bar when a new version is out; the installed version downloads it ahead and offers "Restart to update" |
-| ✅ | **Small helps** — see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table, preview an AI chat answer and pick what goes in |
-| ✅ | **Comfortable** — pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow your system, Korean and English interface, custom shortcuts, built-in user guide |
-| ✅ | **Offline and free** — drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
+| ✅ | **ER diagrams**: tables, views, relationships (1:N, N:M, self-referencing), notes, categories (view several together), word dictionary, column groups |
+| ✅ | **DDL for 12 databases**: PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2, H2, HSQLDB, SQLite, Informix, MS Access, standard SQL, with version-specific syntax |
+| ✅ | **Live databases**: import from and export to a database (drivers built in for PostgreSQL, MySQL, MariaDB, SQL Server and SQLite), compare a model with a real database, find likely relationships in databases without foreign keys |
+| ✅ | **Documents**: Excel table definitions (ERMaster templates work too), HTML, images, Markdown, Java, test data |
+| ✅ | **Other formats**: import SQL (`pg_dump`, `mysqldump`), DBML, Mermaid and Markdown; export DBML, Mermaid and JSON |
+| ✅ | **Design check**: primary keys, indexes, reserved words and target database syntax, a personal data check, naming checks against a public data standard, and Rename physical names |
+| ✅ | **Compare and merge**: compare two models, compare and export points in change history, migration SQL (ALTER; PostgreSQL, MySQL, MariaDB, SQL Server, Oracle), merge by table and column, view Git history |
+| ✅ | **Command line**: `relio export`, `import`, `diff`, `merge`, `lint`, `db` and `mcp`, with exit codes for builds and CI |
+| ✅ | **Workflow**: reopen the tabs you had open, move around with the hand tool, open the folder of an exported file, a target database version per file |
+| ✅ | **Safe**: undo for every edit, automatic backup and recovery (also when you shut down the PC), damaged files repaired as far as possible |
+| ✅ | **Storage**: see the space Relio uses on this PC by group and delete it; older backups are cleaned up after 30 days |
+| ✅ | **Updates**: one notice when a new version is out, then a mark at the end of the status bar; the installed version downloads it ahead, so "Restart to update" is all it takes |
+| ✅ | **Small helps**: see where a column is used, a notice of what else a delete affected, lock a document as read-only, paste copied tables into Excel as a table, preview an AI chat answer and pick what goes in |
+| ✅ | **Comfortable**: pick a light theme (Dachs, Sky, Cherry blossom, Lavender) and a dark theme (Dachs, Sky, Lavender, Frost) that follow your system, Korean and English interface, custom shortcuts, built-in user guide |
+| ✅ | **Offline and free**: drawing, checking and exporting work without the internet, and Relio sends no usage data or file contents anywhere |
 
 The default theme is Dachs: calm neutral grays with the brown of the logo as an accent. Below is Lavender, a violet theme.
 
-<p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="The bookstore model in the Lavender theme — the selected book table's border and the tool buttons in the violet accent color"></p>
+<p align="center"><img src="assets/screens/theme-lavender.png" width="860" alt="The bookstore model in the Lavender theme, with the selected book table's border and the tool buttons in the violet accent color"></p>
 
 ## How your edits are kept safe
 
@@ -156,15 +160,14 @@ Relio runs on Windows and Mac. The Mac version is a beta. Relio is free.
 2. If Windows shows **"Windows protected your PC"** on first run, click **More info → Run anyway**. The installer is not code-signed yet, which causes this warning. Make sure you downloaded it from this repository.
 3. Choose the installer language and whether to open `.erm` files with Relio.
 
-- **Updates**: when a new version is out, a chip appears at the end of the status bar. The installed version downloads it ahead; click the chip and Relio asks about unsaved work, then installs and restarts. The portable version's chip takes you to the download page.
+- **Updates**: with the new version check on, Relio tells you when a new version is out. The installed version downloads it ahead; click **Restart to update** in the notice, or the mark at the end of the status bar, and Relio asks about unsaved work, installs and opens again. Quitting and reopening Relio yourself does not update it. The portable version takes you to the download page.
 - **No administrator rights needed.** Relio installs for the current user only.
 - To run `relio` from a terminal or an AI tool, turn on **"Use relio from the command line"** on the last page of the installer (off by default). If you leave it off, or use the portable version, copy the full path from the Command line tab of **Tools › Command line & AI connection**.
-- Microsoft Edge WebView2 is built into Windows 10 and 11. If it is missing, the installer downloads it — the only time an internet connection is needed.
+- Microsoft Edge WebView2 is built into Windows 10 and 11. If it is missing, the installer downloads it. This is the only time an internet connection is needed.
+- If your work PC blocks unsigned programs, ask your IT administrator.
 - To uninstall, remove Relio in Windows Settings › Apps. Settings, connections and backups (`%APPDATA%\Relio`) are kept for a reinstall.
 
 ### macOS (beta)
-
-> **Version 1.12.2 for Mac is on its way.** Until then, download [1.12.1](https://github.com/relio-hq/relio/releases/tag/v1.12.1). It needs your permission the first time: open Relio, click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 1. Download `Relio_<version>_aarch64_beta.dmg` from **[Releases](../../releases/latest)**, open it and drag Relio to the **Applications** folder.
 2. Open Relio from Applications. The first time, macOS asks if you want to open an app downloaded from the internet. Click **Open**.
@@ -180,11 +183,11 @@ Relio runs on Windows and Mac. The Mac version is a beta. Relio is free.
 
 ## Getting started
 
-New to Relio? Follow the **[quick start ↗](https://relio-hq.github.io/relio/en/quick/start)** on the website.
+New to Relio? Follow the **[quick start ↗](https://relio.matstudio.dev/en/quick/start)** on the website.
 
-- **Try a sample** — "Open sample" on the start screen. Download: [PostgreSQL](assets/samples/bookstore-postgresql.erm) · [MySQL](assets/samples/membership-mysql.erm)
-- **Open a file** — Ctrl+O (⌘O on a Mac), or drag an `.erm` file onto the window
-- **Generate SQL** — File › Export › DDL
+- **Try a sample**: "Open sample" on the start screen. Download: [PostgreSQL](assets/samples/bookstore-postgresql.erm) · [MySQL](assets/samples/membership-mysql.erm)
+- **Open a file**: Ctrl+O (⌘O on a Mac), or drag an `.erm` file onto the window
+- **Generate SQL**: File › Export › DDL
 
 ## Differences from ERMaster
 
@@ -199,7 +202,7 @@ Relio does everything ERMaster does, with known problems fixed. For example:
 
 Shortcuts, database connections, merging and design checks, the command line, AI tool connection, where settings and backups are stored, and troubleshooting are in the **user guide**.
 - In the app: Help › User guide
-- On the web: [Relio website ↗](https://relio-hq.github.io/relio/en/) · [User guide](manual/en.md) · [사용 설명서 (Korean)](manual/ko.md)
+- On the web: [Relio website ↗](https://relio.matstudio.dev/en/) · [User guide](manual/en.md) · [사용 설명서 (Korean)](manual/ko.md)
 
 ## Report a problem · Suggest an idea
 
@@ -208,7 +211,7 @@ Shortcuts, database connections, merging and design checks, the command line, AI
 - First check whether **the same problem happens with a sample file**. If it does, we can fix it much faster.
 - **Don't attach company `.erm` files or screenshots.** The table structure itself is company information. If a file causes the problem, try to reproduce it with a sample file, or use **"Save copy with hidden names…"** in the Report a problem window to make a copy without names and descriptions (only the structure stays) and attach it as a zip file.
 - Report security problems privately via **Security › Report a vulnerability** in this repository, not in a public issue.
-- Code contributions (pull requests) are not accepted yet — open an issue instead.
+- Code contributions (pull requests) are not accepted yet. Please open an issue instead.
 
 ## Terms of use
 
